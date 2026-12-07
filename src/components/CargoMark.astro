@@ -1,0 +1,47 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+  title?: string;
+}
+
+const { size = 48, class: className, title } = Astro.props;
+---
+
+<svg
+  class:list={['cargo-mark', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+>
+  {title && <title>{title}</title>}
+  <rect
+    x="9"
+    y="12"
+    width="46"
+    height="40"
+    rx="5"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-opacity="0.72"
+  />
+  <path d="M9 26h46M23 12v40" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.42" />
+  <path
+    d="M30 33h17v10H30z"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-opacity="0.55"
+    stroke-linejoin="round"
+  />
+  <circle cx="45" cy="22" r="7.5" fill="var(--gtn-signal)" />
+  <path
+    d="M41.5 22h7M45 18.5v7"
+    stroke="var(--gtn-abyss)"
+    stroke-width="1.4"
+    stroke-linecap="round"
+  />
+</svg>

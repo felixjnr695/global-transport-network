@@ -1997,3 +1997,1173 @@ html[data-motion='reduced'] .card--link:hover,
 html[data-motion='paused'] .card--link:hover {
   transform: none;
 }
+
+/* ==========================================================================
+   Cinematic homepage — Stage 1.1 visual recovery
+   ========================================================================== */
+
+.art-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.art-picture__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--art-position, center);
+}
+
+.cine {
+  position: relative;
+}
+
+.cine-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.cine-section--white {
+  background: var(--gtn-white);
+  color: var(--gtn-abyss);
+}
+
+.cine-section--sand {
+  background: var(--gtn-sand);
+  color: var(--gtn-abyss);
+}
+
+.cine-section--deep {
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(46, 124, 140, 0.32), transparent 54%),
+    radial-gradient(ellipse at 4% 96%, rgba(228, 87, 61, 0.14), transparent 48%), var(--gtn-deep);
+  color: var(--gtn-sand);
+}
+
+.cine-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.5rem;
+  color: rgba(243, 238, 228, 0.72);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cine-kicker::before {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  flex: none;
+  background: var(--gtn-signal);
+}
+
+.cine-kicker--light {
+  color: rgba(243, 238, 228, 0.72);
+}
+
+.cine-h2 {
+  max-width: 19ch;
+  margin: 0 0 1.35rem;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4.35rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.cine-h2 em {
+  color: var(--gtn-signal-ink);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.cine-h2--light {
+  color: var(--gtn-white);
+}
+
+.cine-h2--light em {
+  color: var(--gtn-signal);
+}
+
+.cine-section--deep .eyebrow,
+.cine-journey .eyebrow,
+.cine-human .eyebrow,
+.cine-start .eyebrow,
+.cine-eyebrow--light {
+  color: var(--gtn-steel);
+}
+
+.cine-section--deep .lead,
+.cine-journey .lead,
+.cine-human .lead,
+.cine-start .lead {
+  color: rgba(243, 238, 228, 0.8);
+}
+
+.cine-caption {
+  margin: 0;
+  color: var(--gtn-steel-ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+
+.cine-section--deep .cine-caption,
+.cine-human .cine-caption {
+  color: rgba(243, 238, 228, 0.62);
+}
+
+.shipment-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid rgba(251, 250, 247, 0.24);
+  border-radius: var(--radius-pill);
+  background: rgba(11, 27, 43, 0.52);
+  color: var(--gtn-white);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .shipment-tag {
+    background: rgba(11, 27, 43, 0.82);
+  }
+}
+
+.shipment-tag__pulse {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gtn-signal);
+  box-shadow: 0 0 0 3px rgba(228, 87, 61, 0.22);
+}
+
+.shipment-tag__divider {
+  width: 1px;
+  height: 0.8rem;
+  background: rgba(251, 250, 247, 0.24);
+}
+
+.shipment-tag__mode {
+  color: rgba(243, 238, 228, 0.72);
+  letter-spacing: 0.08em;
+}
+
+.cargo-mark {
+  display: block;
+}
+
+/* Scene 01 — The world opens */
+
+.cine-hero {
+  display: flex;
+  min-height: min(100svh, 62rem);
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--gtn-abyss);
+  color: var(--gtn-white);
+}
+
+.cine-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cine-hero__media .art-picture,
+.cine-journey__media .art-picture,
+.cine-human__media .art-picture,
+.cine-start__media .art-picture {
+  position: absolute;
+  inset: 0;
+}
+
+.cine-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 27, 43, 0.94) 0%,
+      rgba(11, 27, 43, 0.66) 40%,
+      rgba(11, 27, 43, 0.14) 76%,
+      rgba(11, 27, 43, 0.34) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(11, 27, 43, 0.98) 0%,
+      rgba(11, 27, 43, 0.5) 32%,
+      rgba(11, 27, 43, 0.05) 62%,
+      rgba(11, 27, 43, 0.24) 100%
+    );
+}
+
+.cine-hero__warmth {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 86% 18%, rgba(228, 87, 61, 0.26), transparent 42%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+.cine-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(6rem, 18vh, 11rem) clamp(2.75rem, 7vw, 5rem);
+}
+
+.cine-hero__title {
+  max-width: 11ch;
+  margin: 0 0 1.5rem;
+  color: var(--gtn-white);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 9vw, 8rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.cine-hero__title em {
+  color: var(--gtn-signal);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.cine-hero__lead {
+  max-width: 48ch;
+  margin: 0;
+  color: rgba(243, 238, 228, 0.86);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.cine-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cine-hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(251, 250, 247, 0.18);
+}
+
+.cine-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  color: var(--gtn-steel);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cine-hero__rail {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.25rem);
+  bottom: clamp(2rem, 6vw, 4rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: rgba(243, 238, 228, 0.56);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.cine-hero__rail-line {
+  width: 1px;
+  height: clamp(2.5rem, 7vw, 5rem);
+  background: linear-gradient(to bottom, transparent, var(--gtn-signal));
+}
+
+/* Scene 02 — Every shipment matters */
+
+.cine-editorial {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.cine-editorial__media {
+  position: relative;
+}
+
+.cine-editorial__body {
+  max-width: 38rem;
+}
+
+.cine-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--gtn-abyss);
+  box-shadow: var(--shadow-soft);
+}
+
+.cine-frame--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.cine-frame--landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.cine-frame .art-picture {
+  position: absolute;
+  inset: 0;
+}
+
+.cine-frame__index {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.4rem);
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 2;
+  color: rgba(251, 250, 247, 0.92);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 2px 30px rgba(11, 27, 43, 0.75);
+}
+
+.cine-frame__seal {
+  position: absolute;
+  left: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 2;
+  display: grid;
+  width: 4.75rem;
+  height: 4.75rem;
+  place-items: center;
+  border: 1px solid rgba(251, 250, 247, 0.28);
+  border-radius: 50%;
+  background: rgba(11, 27, 43, 0.7);
+  color: var(--gtn-signal);
+  backdrop-filter: blur(6px);
+}
+
+.cine-frame__inset {
+  margin-top: 1rem;
+  margin-left: auto;
+  width: min(78%, 17rem);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--gtn-white);
+  box-shadow: var(--shadow-card);
+}
+
+.cine-frame__inset .art-picture {
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--radius-md) - 0.4rem);
+  overflow: hidden;
+}
+
+.cine-frame__inset .cine-caption {
+  padding: 0.55rem 0.35rem 0.15rem;
+}
+
+.cine-caption--media {
+  margin-top: 1rem;
+}
+
+.cine-micro-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--gtn-line);
+  list-style: none;
+}
+
+.cine-micro-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gtn-horizon-ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cine-micro-list li::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--gtn-signal);
+}
+
+.cine-editorial__link {
+  margin-top: 1.5rem;
+}
+
+/* Scene 03 — Choosing the journey */
+
+.cine-heading-row {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.cine-heading-row__note {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--gtn-steel-ink);
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.cine-thread-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  color: var(--gtn-horizon-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cine-thread-bar__line {
+  width: clamp(2rem, 6vw, 5rem);
+  height: 1px;
+  background: linear-gradient(to right, var(--gtn-signal), rgba(228, 87, 61, 0));
+}
+
+.cine-transport-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.cine-transport {
+  position: relative;
+  display: flex;
+  min-height: clamp(26rem, 40vw, 34rem);
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--gtn-abyss);
+  color: var(--gtn-white);
+}
+
+.cine-transport__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cine-transport__media .art-picture {
+  position: absolute;
+  inset: 0;
+}
+
+.cine-transport__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(11, 27, 43, 0.96) 0%,
+      rgba(11, 27, 43, 0.72) 32%,
+      rgba(11, 27, 43, 0.18) 66%,
+      rgba(11, 27, 43, 0.12) 100%
+    ),
+    linear-gradient(90deg, rgba(11, 27, 43, 0.32), transparent 55%);
+}
+
+.cine-transport__body {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.cine-transport__index {
+  margin: 0 0 0.4rem;
+  color: #ffb9a8;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cine-transport__name {
+  margin: 0 0 0.5rem;
+  color: var(--gtn-white);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cine-transport__desc {
+  max-width: 30ch;
+  margin: 0;
+  color: rgba(243, 238, 228, 0.82);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.cine-transport__link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.1rem;
+  color: var(--gtn-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cine-transport__link::after {
+  content: ' \2192';
+}
+
+.cine-transport__link:hover {
+  color: #ffb9a8;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cine-notice-row {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.cine-notice-row .notice {
+  max-width: 56rem;
+}
+
+/* Scene 04 — Beyond transportation */
+
+.cine-customs__grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.cine-customs__body {
+  max-width: 42rem;
+}
+
+.cine-operation-list {
+  display: grid;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(243, 238, 228, 0.18);
+  list-style: none;
+}
+
+.cine-operation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid rgba(243, 238, 228, 0.14);
+}
+
+.cine-operation__index {
+  color: var(--gtn-signal);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cine-operation__text strong {
+  display: block;
+  color: var(--gtn-white);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cine-operation__text span {
+  display: block;
+  color: rgba(243, 238, 228, 0.7);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.cine-customs__note {
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--gtn-signal);
+  color: rgba(243, 238, 228, 0.68);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.cine-customs__media {
+  position: relative;
+}
+
+.cine-customs__detail {
+  margin-top: 1rem;
+  margin-left: auto;
+  width: min(72%, 18rem);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--gtn-deep);
+  border: 1px solid rgba(243, 238, 228, 0.16);
+  box-shadow: var(--shadow-soft);
+}
+
+.cine-customs__detail .art-picture {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 0.4rem);
+}
+
+.cine-customs__detail .cine-caption {
+  padding: 0.55rem 0.35rem 0.15rem;
+}
+
+.cine-customs__stamp {
+  position: absolute;
+  top: -1.5rem;
+  right: -0.5rem;
+  z-index: 3;
+  display: grid;
+  width: 5.5rem;
+  height: 5.5rem;
+  place-items: center;
+  border: 1px solid rgba(243, 238, 228, 0.24);
+  border-radius: 50%;
+  background: rgba(11, 27, 43, 0.82);
+  color: var(--gtn-signal);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Scene 05 — Across the world */
+
+.cine-journey {
+  display: flex;
+  min-height: min(100svh, 54rem);
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: clamp(5rem, 12vw, 9rem);
+  background: var(--gtn-abyss);
+  color: var(--gtn-white);
+}
+
+.cine-journey__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cine-journey__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 27, 43, 0.9) 0%,
+      rgba(11, 27, 43, 0.66) 38%,
+      rgba(11, 27, 43, 0.18) 72%,
+      rgba(11, 27, 43, 0.42) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(11, 27, 43, 0.92) 0%,
+      rgba(11, 27, 43, 0.28) 38%,
+      rgba(11, 27, 43, 0.16) 100%
+    );
+}
+
+.cine-route {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.cine-route__path {
+  stroke-dashoffset: 0;
+}
+
+.cine-journey__content {
+  position: relative;
+  z-index: 2;
+  max-width: 56rem;
+}
+
+.cine-journey__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: clamp(3rem, 10vw, 7rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(243, 238, 228, 0.18);
+}
+
+.cine-journey__caption {
+  margin: 0;
+  color: rgba(243, 238, 228, 0.66);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.cine-route-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+}
+
+.cine-route-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(243, 238, 228, 0.82);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cine-route-legend__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(243, 238, 228, 0.08);
+}
+
+.cine-route-legend__dot--origin {
+  background: var(--gtn-white);
+}
+
+.cine-route-legend__dot--hub {
+  background: var(--gtn-horizon);
+}
+
+.cine-route-legend__dot--dest {
+  background: var(--gtn-signal);
+}
+
+/* Scene 06 — The human destination */
+
+.cine-human {
+  display: flex;
+  min-height: min(100svh, 58rem);
+  align-items: flex-end;
+  overflow: hidden;
+  padding-block: clamp(6rem, 14vw, 10rem) clamp(3rem, 8vw, 6rem);
+  background: var(--gtn-abyss);
+  color: var(--gtn-white);
+}
+
+.cine-human__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cine-human__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(24, 16, 12, 0.94) 0%,
+      rgba(24, 16, 12, 0.62) 34%,
+      rgba(11, 27, 43, 0.16) 68%,
+      rgba(11, 27, 43, 0.24) 100%
+    ),
+    linear-gradient(90deg, rgba(24, 16, 12, 0.62) 0%, rgba(24, 16, 12, 0.08) 62%);
+}
+
+.cine-human__warmth {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 78% 24%, rgba(228, 87, 61, 0.3), transparent 48%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.cine-human__content {
+  position: relative;
+  z-index: 2;
+  max-width: 60rem;
+}
+
+.cine-human__content .cine-h2 {
+  max-width: 17ch;
+  margin-bottom: 1rem;
+}
+
+.cine-human__line {
+  max-width: 40ch;
+  margin: 0;
+  color: rgba(243, 238, 228, 0.84);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.cine-human__seal {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--gtn-signal);
+}
+
+.cine-human__detail {
+  position: absolute;
+  right: clamp(1.5rem, 5vw, 4rem);
+  bottom: clamp(3rem, 8vw, 5rem);
+  z-index: 2;
+  display: none;
+  width: min(17vw, 14rem);
+  overflow: hidden;
+  border: 1px solid rgba(251, 250, 247, 0.28);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.cine-human__detail .art-picture {
+  aspect-ratio: 4 / 5;
+}
+
+.cine-human__caption {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 3;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 27, 43, 0.38);
+  color: rgba(251, 250, 247, 0.72);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+/* Scene 07 — Your journey starts here */
+
+.cine-start {
+  overflow: hidden;
+  padding-block: clamp(4rem, 10vw, 8rem);
+  background: var(--gtn-abyss);
+  color: var(--gtn-sand);
+}
+
+.cine-start__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cine-start__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 27, 43, 0.98) 0%,
+      rgba(11, 27, 43, 0.9) 42%,
+      rgba(11, 27, 43, 0.62) 72%,
+      rgba(11, 27, 43, 0.78) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(11, 27, 43, 0.94) 0%,
+      rgba(11, 27, 43, 0.4) 48%,
+      rgba(11, 27, 43, 0.5) 100%
+    );
+}
+
+.cine-start__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.cine-start__copy {
+  max-width: 36rem;
+}
+
+.cine-start__tag {
+  margin-top: 1.5rem;
+}
+
+.cine-start__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.cine-start__help {
+  margin-top: 1rem;
+  color: rgba(243, 238, 228, 0.68);
+  font-size: 0.82rem;
+}
+
+.cine-start__help a {
+  color: var(--gtn-white);
+}
+
+.cine-start__help a:hover {
+  color: #ffb9a8;
+}
+
+.cine-start__form {
+  width: 100%;
+  max-width: 30rem;
+  justify-self: stretch;
+}
+
+.cine-start__form .form-card {
+  border: 1px solid rgba(251, 250, 247, 0.16);
+}
+
+.cine-start__form-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--gtn-horizon-ink);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 56rem) {
+  .cine-heading-row {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: end;
+  }
+
+  .cine-transport-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cine-transport {
+    min-height: clamp(28rem, 34vw, 34rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .cine-editorial {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .cine-editorial__media {
+    margin-bottom: 2rem;
+  }
+
+  .cine-frame__inset {
+    position: absolute;
+    right: clamp(-2rem, -2vw, -1rem);
+    bottom: clamp(-2rem, -2vw, -1rem);
+    z-index: 3;
+    margin: 0;
+    width: min(46%, 16rem);
+    padding: 0.55rem;
+  }
+
+  .cine-customs__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .cine-customs__detail {
+    position: absolute;
+    left: clamp(-2rem, -2vw, -1rem);
+    bottom: clamp(-2rem, -2vw, -1rem);
+    width: min(50%, 17rem);
+    margin: 0;
+  }
+
+  .cine-human__detail {
+    display: block;
+  }
+
+  .cine-start__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  }
+
+  .cine-start__form {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .art-picture__img {
+    object-position: var(--art-position-mobile, var(--art-position, center));
+  }
+
+  .cine-hero {
+    min-height: 92svh;
+  }
+
+  .cine-hero__content {
+    padding-block: 5.5rem 2.5rem;
+  }
+
+  .cine-hero__title {
+    max-width: 10ch;
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+  }
+
+  .cine-hero__lead {
+    font-size: 1.02rem;
+  }
+
+  .cine-hero__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .cine-hero__rail {
+    display: none;
+  }
+
+  .cine-section {
+    padding-block: 3.25rem;
+  }
+
+  .cine-h2 {
+    max-width: 22ch;
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .cine-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+
+  .cine-heading-row {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cine-heading-row__note {
+    font-size: 1rem;
+  }
+
+  .cine-editorial {
+    gap: 1.75rem;
+  }
+
+  .cine-frame__inset {
+    width: 70%;
+    margin-top: 0.75rem;
+  }
+
+  .cine-caption--media {
+    margin-top: 0.75rem;
+  }
+
+  .cine-transport {
+    min-height: 24rem;
+  }
+
+  .cine-transport-grid {
+    gap: 0.9rem;
+  }
+
+  .cine-transport__desc {
+    font-size: 0.92rem;
+  }
+
+  .cine-customs__detail {
+    width: 70%;
+    margin-top: 1rem;
+  }
+
+  .cine-customs__stamp {
+    top: -1rem;
+    right: 0.5rem;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .cine-journey {
+    min-height: auto;
+    padding-block: 4rem 3rem;
+  }
+
+  .cine-journey__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 3rem;
+  }
+
+  .cine-route {
+    opacity: 0.55;
+  }
+
+  .cine-human {
+    min-height: 88svh;
+    padding-block: 6rem 3rem;
+  }
+
+  .cine-human__content {
+    max-width: 100%;
+  }
+
+  .cine-human__caption {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .cine-start {
+    padding-block: 3.5rem;
+  }
+
+  .cine-start__grid {
+    gap: 2rem;
+  }
+
+  .cine-start__form {
+    max-width: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  .cine-hero__title {
+    font-size: clamp(4rem, 8vw, 8.5rem);
+  }
+}

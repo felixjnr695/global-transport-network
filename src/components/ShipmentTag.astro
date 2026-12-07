@@ -1,0 +1,15 @@
+---
+interface Props {
+  mode?: string;
+  class?: string;
+}
+
+const { mode = 'Sea freight', class: className } = Astro.props;
+---
+
+<span class:list={['shipment-tag', className]}>
+  <span class="shipment-tag__pulse" aria-hidden="true"></span>
+  <span class="shipment-tag__label">Shipment GTN-01</span>
+  <span class="shipment-tag__divider" aria-hidden="true"></span>
+  <span class="shipment-tag__mode">{mode}</span>
+</span>

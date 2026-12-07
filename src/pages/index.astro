@@ -1,13 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ButtonLink from '../components/ButtonLink.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import Notice from '../components/Notice.astro';
-import Seal from '../components/Seal.astro';
 import FormIsland from '../components/FormIsland.tsx';
 import type { FormField } from '../components/FormIsland';
+import ArtDirectedPicture from '../components/ArtDirectedPicture.astro';
+import ShipmentTag from '../components/ShipmentTag.astro';
+import CargoMark from '../components/CargoMark.astro';
 import { services } from '../content/services';
 import { SITE } from '../content/site';
+
+import heroShip from '../assets/images/hero-ship.jpg';
+import heroShipMobile from '../assets/images/hero-ship-mobile.jpg';
+import warehouseInspect from '../assets/images/warehouse-inspect.jpg';
+import parcelDocumentation from '../assets/images/parcel-documentation.jpg';
+import seaFreight from '../assets/images/sea-freight.jpg';
+import airFreight from '../assets/images/air-freight.jpg';
+import roadFreight from '../assets/images/road-freight.jpg';
+import customsCoordination from '../assets/images/customs-coordination.jpg';
+import journeySea from '../assets/images/journey-sea.jpg';
+import deliveryHandover from '../assets/images/delivery-handover.jpg';
+import deliveryDetail from '../assets/images/delivery-detail.jpg';
+import finalContainers from '../assets/images/final-containers.jpg';
 
 const trackingFields: FormField[] = [
   {
@@ -20,6 +34,50 @@ const trackingFields: FormField[] = [
     hint: 'Usually found on your booking confirmation. This build does not send it anywhere.',
     autoComplete: 'off',
     full: true,
+  },
+];
+
+const transportOptions = [
+  {
+    service: services.find((item) => item.slug === 'sea-freight')!,
+    image: seaFreight,
+    alt: 'Shipping containers loaded on a cargo vessel, photographed from above.',
+    position: 'center 55%',
+  },
+  {
+    service: services.find((item) => item.slug === 'air-freight')!,
+    image: airFreight,
+    alt: 'Ground crew loading freight onto a cargo aircraft at an airport.',
+    position: 'center 45%',
+  },
+  {
+    service: services.find((item) => item.slug === 'road-freight')!,
+    image: roadFreight,
+    alt: 'Freight trucks travelling together on an open highway.',
+    position: 'center 55%',
+  },
+];
+
+const operations = [
+  {
+    title: 'Documentation',
+    body: 'Commercial invoices, packing lists and transport documents checked before cargo moves.',
+  },
+  {
+    title: 'Customs coordination',
+    body: 'Clear communication between the shipper, carrier and licensed customs professionals.',
+  },
+  {
+    title: 'Duties and taxes',
+    body: 'Making clear which charges may apply and who is responsible, once terms are agreed.',
+  },
+  {
+    title: 'Regulatory requirements',
+    body: 'Flagging the permits, restrictions and product rules a route is likely to involve.',
+  },
+  {
+    title: 'Cargo handling',
+    body: 'Planning the physical handovers so the right people take responsibility at the right time.',
   },
 ];
 
@@ -43,273 +101,430 @@ const jsonLd = {
     { label: 'Skip to main content', href: '#main' },
   ]}
 >
-  <section class="scene scene-threshold" aria-labelledby="scene-01-title">
-    <div class="container hero-grid">
-      <div>
-        <p class="hero-kicker">Global Transport Network</p>
-        <h1 class="hero-title" id="scene-01-title">
-          Your World. <em>Connected.</em>
-        </h1>
-        <p class="hero-lead">
-          International courier and logistics, built around the details between departure and
-          arrival. One network. Every handover with intention.
-        </p>
-        <div class="hero-actions">
-          <ButtonLink href="/track" size="large">
-            Track a shipment
-          </ButtonLink>
-          <ButtonLink href="/quote" variant="ghost-light" size="large">
-            Request a quote
-          </ButtonLink>
-        </div>
-        <p class="hero-meta">
+  <section class="cine cine-hero" aria-labelledby="scene-01-title">
+    <div class="cine-hero__media" aria-hidden="false">
+      <ArtDirectedPicture
+        desktop={heroShip}
+        mobile={heroShipMobile}
+        alt="A cargo ship carrying containers across the open sea."
+        sizes="100vw"
+        mobileSizes="100vw"
+        widths={[640, 960, 1280, 1600, 1920]}
+        mobileWidths={[390, 540, 720, 960]}
+        desktopPosition="center 58%"
+        mobilePosition="center 45%"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="cine-hero__scrim" aria-hidden="true"></div>
+      <div class="cine-hero__warmth" aria-hidden="true"></div>
+    </div>
+
+    <div class="container cine-hero__content">
+      <p class="cine-kicker">Global Transport Network · One shipment, one journey</p>
+      <h1 class="cine-hero__title" id="scene-01-title">
+        Your World. <em>Connected.</em>
+      </h1>
+      <p class="cine-hero__lead">
+        We move what matters, wherever life takes it. From the open ocean to the final doorstep, one
+        accountable network follows the whole journey.
+      </p>
+      <div class="cine-hero__actions">
+        <ButtonLink href="/track" size="large">
+          Track a shipment
+        </ButtonLink>
+        <ButtonLink href="/quote" variant="ghost-light" size="large">
+          Request a quote
+        </ButtonLink>
+      </div>
+      <div class="cine-hero__foot">
+        <p class="cine-hero__meta">
           <span>Sea</span>
           <span>Air</span>
           <span>Road</span>
           <span>Customs</span>
         </p>
+        <ShipmentTag mode="Sea freight" class="cine-hero__tag" />
       </div>
+    </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <Seal class="hero-visual__seal" size={360} />
-        <p class="hero-visual__caption">Seven scenes. One journey.</p>
-      </div>
+    <div class="cine-hero__rail" aria-hidden="true">
+      <span class="cine-hero__rail-line"></span>
+      <span class="cine-hero__rail-label">Scroll to follow the shipment</span>
     </div>
   </section>
 
-  <section class="scene section" aria-labelledby="scene-02-title">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">Scene 02 — The shipment</p>
-        <h2 class="pullquote" id="scene-02-title">
+  <section
+    class="cine cine-section cine-section--white cine-shipment"
+    aria-labelledby="scene-02-title"
+  >
+    <div class="container cine-editorial">
+      <div class="cine-editorial__media cine-reveal">
+        <div class="cine-frame cine-frame--portrait">
+          <ArtDirectedPicture
+            desktop={warehouseInspect}
+            alt="A logistics worker inspecting parcels on warehouse shelving."
+            sizes="(min-width: 64rem) 44vw, 100vw"
+            widths={[480, 800, 1200, 1600]}
+            desktopPosition="center 42%"
+            mobilePosition="center 38%"
+          />
+          <span class="cine-frame__index" aria-hidden="true">
+            02
+          </span>
+          <span class="cine-frame__seal" aria-hidden="true">
+            <CargoMark size={54} />
+          </span>
+        </div>
+        <div class="cine-frame__inset">
+          <ArtDirectedPicture
+            desktop={parcelDocumentation}
+            alt="Delivery paperwork and a handle-with-care label resting on a parcel."
+            sizes="(min-width: 64rem) 16vw, 36vw"
+            widths={[260, 420, 640]}
+            desktopPosition="center"
+          />
+          <p class="cine-caption">Documentation travels with the parcel.</p>
+        </div>
+        <p class="cine-caption cine-caption--media">
+          Illustrative logistics environment. Not a GTN facility.
+        </p>
+      </div>
+
+      <div class="cine-editorial__body">
+        <p class="eyebrow">Scene 02 — Every shipment matters</p>
+        <h2 class="cine-h2" id="scene-02-title">
           Every shipment has a destination. <em>Every detail matters.</em>
         </h2>
-      </div>
-      <div class="stack-lg">
-        <div class="prose">
-          <p class="lead">
-            A shipment is never just cargo. It is a commitment made by someone who needs it to
-            arrive, and a promise kept by everyone who moves it along the way.
-          </p>
-          <p>
-            The difference between a smooth journey and a difficult one is rarely one dramatic
-            moment. It is a collection time confirmed, a document checked, a handover understood.
-            GTN is being built around those details.
-          </p>
-        </div>
-        <div class="grid grid--3">
-          <div class="card">
-            <span class="card__index">01</span>
-            <h3>Departure</h3>
-            <p>
-              Collection, export preparation and the first handover, aligned before the journey
-              begins.
-            </p>
-          </div>
-          <div class="card">
-            <span class="card__index">02</span>
-            <h3>Transit</h3>
-            <p>
-              The mode, route and checks that carry a shipment between its beginning and its end.
-            </p>
-          </div>
-          <div class="card">
-            <span class="card__index">03</span>
-            <h3>Arrival</h3>
-            <p>Release, delivery and the confirmation that someone has been waiting for.</p>
-          </div>
-        </div>
-        <p>
+        <p class="lead">
+          Behind a sealed container is a specific parcel, handled by specific people. The difference
+          between a smooth journey and a difficult one is rarely one dramatic moment. It is a
+          collection time confirmed, a document checked, a handover understood.
+        </p>
+        <ul class="cine-micro-list" aria-label="Shipment handling stages">
+          <li>Inspected</li>
+          <li>Scanned</li>
+          <li>Labelled</li>
+          <li>Documented</li>
+        </ul>
+        <p class="cine-editorial__link">
           <a class="link-arrow" href="/services">
-            Explore the services
+            Explore how the journey is coordinated
           </a>
         </p>
       </div>
     </div>
   </section>
 
-  <section class="scene scene--white section" aria-labelledby="scene-03-title">
-    <div class="container stack-lg">
-      <SectionHeading
-        eyebrow="Scene 03 — The method"
-        title="A method for every movement."
-        lead="Sea, air and road answer different questions. The right choice depends on the route, the timing, the goods and what happens at each end."
-        id="scene-03-title"
-      />
-      <div class="service-list">
-        {services.map((service, index) => (
-          <div class="service-row">
-            <div class="service-row__head">
-              <span class="service-row__index">0{index + 1}</span>
-              <h3 class="service-row__name">{service.name}</h3>
+  <section
+    class="cine cine-section cine-section--sand cine-journey-methods"
+    aria-labelledby="scene-03-title"
+  >
+    <div class="container">
+      <div class="cine-heading-row">
+        <div>
+          <p class="eyebrow">Scene 03 — The method</p>
+          <h2 class="cine-h2" id="scene-03-title">
+            Three ways forward. <em>One shipment.</em>
+          </h2>
+        </div>
+        <p class="cine-heading-row__note">
+          Sea, air and road answer different questions. The right choice depends on the route, the
+          timing, the goods and what happens at each end.
+        </p>
+      </div>
+
+      <div class="cine-thread-bar" aria-hidden="true">
+        <span class="cine-thread-bar__line"></span>
+        <span class="cine-thread-bar__label">One cargo · three possible routes</span>
+      </div>
+
+      <div class="cine-transport-grid">
+        {transportOptions.map((option, index) => (
+          <article class="cine-transport">
+            <div class="cine-transport__media">
+              <ArtDirectedPicture
+                desktop={option.image}
+                alt={option.alt}
+                sizes="(min-width: 56rem) 31vw, 100vw"
+                widths={[420, 640, 900, 1200]}
+                desktopPosition={option.position}
+                mobilePosition="center 45%"
+              />
+              <div class="cine-transport__scrim" aria-hidden="true"></div>
             </div>
-            <p class="service-row__desc">{service.summary}</p>
-            <a
-              class="service-row__link"
-              href={`/services/${service.slug}`}
-              aria-label={`Explore ${service.name}`}
-            >
-              Explore
-            </a>
-          </div>
+            <div class="cine-transport__body">
+              <p class="cine-transport__index">0{index + 1} · Alternative route</p>
+              <h3 class="cine-transport__name">{option.service.name}</h3>
+              <p class="cine-transport__desc">{option.service.summary}</p>
+              <a
+                class="cine-transport__link"
+                href={`/services/${option.service.slug}`}
+                aria-label={`Explore ${option.service.name}`}
+              >
+                Explore {option.service.name}
+              </a>
+            </div>
+          </article>
         ))}
       </div>
-      <Notice title="These are alternatives, not copies">
-        <p>
-          Sea, air and road are distinct methods, and customs coordination runs across all three. No
-          single mode is presented as the default for every shipment.
-        </p>
-      </Notice>
-    </div>
-  </section>
 
-  <section class="scene scene--deep section" aria-labelledby="scene-04-title">
-    <div class="container split split--even">
-      <div>
-        <p class="eyebrow">Scene 04 — The invisible work</p>
-        <h2 id="scene-04-title">
-          A quiet network. <span class="display-italic">A visible hand.</span>
-        </h2>
-        <p class="lead">
-          Most of logistics happens between the milestones: the decisions, checks and conversations
-          that keep a journey from becoming a surprise.
-        </p>
-        <p class="muted">
-          This describes the service standard GTN is being built to meet. It is not a claim of live
-          coverage, partners or operating history. Those details are pending confirmation.
-        </p>
-      </div>
-      <ul class="checklist">
-        <li>Route and mode decisions made before the first handover.</li>
-        <li>Documentation reviewed while there is still time to correct it.</li>
-        <li>Border and clearance requirements identified early, not at arrival.</li>
-        <li>Exceptions raised to the people who can act on them.</li>
-        <li>Delivery expectations aligned with the person receiving the goods.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="scene section" aria-labelledby="scene-05-title">
-    <div class="container stack-lg">
-      <SectionHeading
-        eyebrow="Scene 05 — The journey"
-        title="From departure to destination, we keep things moving."
-        lead="A shipment may travel by sea, air or road. The mode should follow the route and the requirement, never a habit."
-        id="scene-05-title"
-      />
-
-      <div class="journey">
-        <div class="journey__head">
-          <h3>An illustrative journey</h3>
-          <span class="journey__mode">Route-appropriate mode · not live shipment data</span>
-        </div>
-        <div class="journey__track">
-          <div class="journey__stop">
-            <span class="journey__dot" aria-hidden="true"></span>
-            <div>
-              <span class="journey__label">Departure</span>
-              <span class="journey__detail">Collection and export preparation.</span>
-            </div>
-          </div>
-          <div class="journey__stop">
-            <span class="journey__dot" aria-hidden="true"></span>
-            <div>
-              <span class="journey__label">First handover</span>
-              <span class="journey__detail">Port, airport or road hub — whichever fits.</span>
-            </div>
-          </div>
-          <div class="journey__stop">
-            <span class="journey__dot" aria-hidden="true"></span>
-            <div>
-              <span class="journey__label">In transit</span>
-              <span class="journey__detail">Sea for volume, air for urgency, road for reach.</span>
-            </div>
-          </div>
-          <div class="journey__stop">
-            <span class="journey__dot" aria-hidden="true"></span>
-            <div>
-              <span class="journey__label">Arrival</span>
-              <span class="journey__detail">Import checks, release and onward planning.</span>
-            </div>
-          </div>
-          <div class="journey__stop">
-            <span class="journey__dot" aria-hidden="true"></span>
-            <div>
-              <span class="journey__label">Destination</span>
-              <span class="journey__detail">Final delivery and confirmed handover.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Notice title="No default route, no automatic answer">
-        <p>
-          A short regional movement may stay on the road. A time-critical long-haul consignment may
-          fly. A high-volume movement may sail. The recommended mode is confirmed per shipment once
-          the details are known.
-        </p>
-      </Notice>
-    </div>
-  </section>
-
-  <section class="scene scene--white section" aria-labelledby="scene-06-title">
-    <div class="container quote-block">
-      <div class="quote-block__body stack-lg">
-        <p class="eyebrow">Scene 06 — The reason</p>
-        <h2 class="pullquote" id="scene-06-title">
-          The destination was never just a place. <em>It was someone's expectation.</em>
-        </h2>
-        <p class="lead">
-          A promise kept. A deadline met. A first order that arrives when it was needed. The weight
-          of a shipment is carried by the people waiting for it.
-        </p>
-        <p class="text-small muted">
-          That expectation is the standard this brand is being built to meet. It is not a claim of
-          perfect performance, but a reason to care about the details.
-        </p>
+      <div class="cine-notice-row">
+        <Notice title="These are alternatives, not copies">
+          <p>
+            Sea, air and road are distinct methods for the same shipment. In this story the parcel
+            is shown against each option in turn; it is never shipped three ways at once.
+          </p>
+        </Notice>
       </div>
     </div>
   </section>
 
   <section
-    class="scene scene--dark section"
+    class="cine cine-section cine-section--deep cine-customs"
+    aria-labelledby="scene-04-title"
+  >
+    <div class="container cine-customs__grid">
+      <div class="cine-customs__body">
+        <p class="eyebrow">Scene 04 — Beyond transportation</p>
+        <h2 class="cine-h2 cine-h2--light" id="scene-04-title">
+          There is more to a shipment <em>than transportation.</em>
+        </h2>
+        <p class="lead">
+          Most of logistics happens between the milestones: the documents, checks and conversations
+          that keep a journey from becoming a surprise. That is human work, done with care.
+        </p>
+
+        <ol class="cine-operation-list">
+          {operations.map((operation, index) => (
+            <li class="cine-operation">
+              <span class="cine-operation__index" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <span class="cine-operation__text">
+                <strong>{operation.title}</strong>
+                <span>{operation.body}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <p class="cine-customs__note">
+          This describes the service standard GTN is being built to meet. It is not a claim of live
+          coverage, partners, official credentials or operating history.
+        </p>
+      </div>
+
+      <div class="cine-customs__media">
+        <div class="cine-frame cine-frame--landscape">
+          <ArtDirectedPicture
+            desktop={customsCoordination}
+            alt="A logistics specialist reviewing a checklist in an industrial setting."
+            sizes="(min-width: 64rem) 42vw, 100vw"
+            widths={[480, 800, 1200, 1600]}
+            desktopPosition="center 40%"
+            mobilePosition="center 38%"
+          />
+          <span class="cine-frame__index" aria-hidden="true">
+            04
+          </span>
+        </div>
+        <div class="cine-customs__detail">
+          <ArtDirectedPicture
+            desktop={parcelDocumentation}
+            alt="Documentation and a handle-with-care label resting beside a parcel."
+            sizes="(min-width: 64rem) 20vw, 42vw"
+            widths={[300, 480, 720]}
+            desktopPosition="center"
+          />
+          <p class="cine-caption">The parcel motif passes through the paperwork.</p>
+        </div>
+        <span class="cine-customs__stamp" aria-hidden="true">
+          <CargoMark size={72} />
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cine cine-section cine-journey" aria-labelledby="scene-05-title">
+    <div class="cine-journey__media">
+      <ArtDirectedPicture
+        desktop={journeySea}
+        alt="A container ship crossing open water, photographed from above."
+        sizes="100vw"
+        widths={[640, 960, 1280, 1600, 1920]}
+        desktopPosition="center 55%"
+        mobilePosition="center 50%"
+      />
+      <div class="cine-journey__scrim" aria-hidden="true"></div>
+    </div>
+
+    <svg
+      class="cine-route"
+      viewBox="0 0 1200 620"
+      fill="none"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="route-gradient" x1="40" y1="480" x2="1160" y2="140">
+          <stop offset="0" stop-color="#F3EEE4" stop-opacity="0.16" />
+          <stop offset="0.55" stop-color="#2E7C8C" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#E4573D" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+      <path
+        class="cine-route__path"
+        d="M60 500C250 500 300 250 540 300C780 350 820 150 1140 170"
+        stroke="url(#route-gradient)"
+        stroke-width="2"
+        stroke-dasharray="3 11"
+        stroke-linecap="round"
+      />
+      <circle cx="60" cy="500" r="5" fill="#F3EEE4" fill-opacity="0.75" />
+      <circle cx="540" cy="300" r="6" fill="#2E7C8C" />
+      <circle cx="1140" cy="170" r="8" fill="#E4573D" />
+      <circle cx="1140" cy="170" r="14" stroke="#E4573D" stroke-opacity="0.4" />
+    </svg>
+
+    <div class="container cine-journey__content">
+      <p class="cine-kicker cine-kicker--light">Scene 05 — Across the world</p>
+      <h2 class="cine-h2 cine-h2--light" id="scene-05-title">
+        From departure to destination, <em>we keep things moving.</em>
+      </h2>
+      <p class="lead">
+        The same parcel continues on the method chosen for this route. The environment changes; the
+        responsibility to keep it moving does not.
+      </p>
+    </div>
+
+    <div class="container cine-journey__foot">
+      <p class="cine-journey__caption">
+        An illustrative journey · route shown for context, not live shipment data.
+      </p>
+      <div class="cine-route-legend" aria-label="Illustrative route stages">
+        <span class="cine-route-legend__item">
+          <span
+            class="cine-route-legend__dot cine-route-legend__dot--origin"
+            aria-hidden="true"
+          ></span>
+          Departure
+        </span>
+        <span class="cine-route-legend__item">
+          <span
+            class="cine-route-legend__dot cine-route-legend__dot--hub"
+            aria-hidden="true"
+          ></span>
+          Transit hub
+        </span>
+        <span class="cine-route-legend__item">
+          <span
+            class="cine-route-legend__dot cine-route-legend__dot--dest"
+            aria-hidden="true"
+          ></span>
+          Destination
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cine cine-section cine-human" aria-labelledby="scene-06-title">
+    <div class="cine-human__media">
+      <ArtDirectedPicture
+        desktop={deliveryHandover}
+        alt="A courier handing a parcel to a person at their front door."
+        sizes="100vw"
+        widths={[640, 960, 1280, 1600, 1920]}
+        desktopPosition="center 42%"
+        mobilePosition="center 36%"
+      />
+      <div class="cine-human__scrim" aria-hidden="true"></div>
+      <div class="cine-human__warmth" aria-hidden="true"></div>
+    </div>
+
+    <div class="cine-human__detail" aria-hidden="false">
+      <ArtDirectedPicture
+        desktop={deliveryDetail}
+        alt="Hands exchanging a parcel at a delivery handover."
+        sizes="18vw"
+        widths={[240, 360, 540]}
+        desktopPosition="center"
+      />
+    </div>
+
+    <div class="container cine-human__content">
+      <p class="eyebrow cine-eyebrow--light">Scene 06 — The reason</p>
+      <h2 class="cine-h2 cine-h2--light" id="scene-06-title">
+        The destination was never just a place. <em>It was someone's expectation.</em>
+      </h2>
+      <p class="cine-human__line">
+        A promise kept. A deadline met. A moment of connection at the door.
+      </p>
+      <span class="cine-human__seal" aria-hidden="true">
+        <CargoMark size={48} />
+      </span>
+    </div>
+    <p class="cine-human__caption">Illustrative handover.</p>
+  </section>
+
+  <section
+    class="cine cine-section cine-start"
     id="destination"
     tabindex="-1"
     aria-labelledby="scene-07-title"
   >
-    <div class="container arrival-grid">
-      <div class="arrival-copy stack-lg">
-        <div>
-          <p class="eyebrow">Scene 07 — The arrival</p>
-          <h2 id="scene-07-title">Where is your shipment?</h2>
-          <p class="lead">
-            Enter a tracking reference to see how the tracking experience is structured. Live
-            tracking is not connected in this build, so no shipment status will be returned.
-          </p>
+    <div class="cine-start__media" aria-hidden="true">
+      <ArtDirectedPicture
+        desktop={finalContainers}
+        alt=""
+        sizes="100vw"
+        widths={[640, 960, 1280, 1600, 1920]}
+        desktopPosition="center 55%"
+        mobilePosition="center 50%"
+      />
+      <div class="cine-start__scrim"></div>
+    </div>
+
+    <div class="container cine-start__grid">
+      <div class="cine-start__copy">
+        <p class="eyebrow cine-eyebrow--light">Scene 07 — Your journey starts here</p>
+        <h2 class="cine-h2 cine-h2--light" id="scene-07-title">
+          Where is your shipment?
+        </h2>
+        <p class="lead">
+          The shipment story ends where your own begins. Enter a tracking reference to see how the
+          tracking experience is structured.
+        </p>
+        <ShipmentTag mode="Ready for tracking" class="cine-start__tag" />
+        <div class="cine-start__actions">
+          <ButtonLink href="/quote" variant="ghost-light">
+            Request a quote
+          </ButtonLink>
+          <ButtonLink href="/contact" variant="ghost-light">
+            Talk to us
+          </ButtonLink>
         </div>
-        <ul class="checklist">
-          <li>Use the reference from your booking confirmation.</li>
-          <li>Do not share a reference publicly.</li>
-          <li>Nothing entered here is sent or stored.</li>
-        </ul>
-        <p class="text-small">
+        <p class="cine-start__help">
           <a href="/support/tracking-help">Tracking help</a>
           <span aria-hidden="true"> · </span>
           <a href="/contact">Contact support</a>
         </p>
       </div>
 
-      <div class="form-card">
-        <h3>Track a shipment</h3>
-        <FormIsland
-          client:visible
-          formId="home-tracking"
-          kind="tracking"
-          submitLabel="Check tracking"
-          statusTitle="Tracking not connected"
-          fields={trackingFields}
-          note="This interface is prepared for a future integration. It does not contact a carrier."
-        />
+      <div class="cine-start__form">
+        <div class="form-card">
+          <p class="cine-start__form-kicker">Shipment tracking</p>
+          <h3>Track a shipment</h3>
+          <FormIsland
+            client:idle
+            formId="home-tracking"
+            kind="tracking"
+            submitLabel="Check tracking"
+            statusTitle="Tracking not connected"
+            fields={trackingFields}
+            note="This interface is prepared for a future integration. It does not contact a carrier. Nothing entered here is sent or stored."
+          />
+        </div>
       </div>
     </div>
   </section>
