@@ -220,9 +220,9 @@ Recommended Stage 2 sequence:
 
 ## 12. Git commit and push
 
-- Implementation commit: `<pending>`
-- Documentation follow-up commit: `<pending>`
-- Push result: `<pending>`
+- Implementation commit: `a3c0e608692a20b8d75ec2cad43422c7a542cfa7` — `feat: restore homepage visual direction (Stage 1.1)`
+- Documentation finalisation commit: the documentation-only commit immediately following the implementation commit; `git log --oneline -2` shows both.
+- Push result: succeeded; `main` pushed to `origin/main`.
 - Remote: `origin/main` — `https://github.com/felixjnr695/global-transport-network.git`
 
-This section is updated after the final commit so the recorded hash, not an intended hash, is reported.
+The implementation commit contains the 12 interim photographs, the new visual components, the seven-scene homepage, the cinematic styles, the verification screenshots and both Stage 1.1 documents. The documentation finalisation commit records the exact implementation hash and push result without altering the delivered site.
