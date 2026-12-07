@@ -1,0 +1,102 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import FaqList from '../../components/FaqList.astro';
+import Notice from '../../components/Notice.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import { trackingHelpFaqs } from '../../content/support';
+---
+
+<PageLayout
+  title="Tracking Help"
+  description="Guidance on GTN tracking references, missing numbers and what the tracking interface can show once a provider is connected."
+  eyebrow="Tracking help"
+  lead="A tracking reference can be useful, private and easy to mistype. This page explains where to find it, how to use it safely and what the interface will do when live data is available."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Support', href: '/support' },
+    { label: 'Tracking help' },
+  ]}
+  canonicalPath="/support/tracking-help"
+>
+  <div class="page-body page-body--white">
+    <div class="container split">
+      <div class="prose">
+        <h2>Where to find your reference</h2>
+        <p>
+          A tracking reference is usually issued when a shipment is accepted. It may appear on a
+          booking confirmation, a receipt, a carrier label or an email from the party that arranged
+          the movement.
+        </p>
+        <p>
+          Formats vary. Some references are short and numeric; others mix letters, numbers and
+          hyphens. Copy the reference exactly as it appears rather than retyping it from memory.
+        </p>
+
+        <h2>Using it safely</h2>
+        <p>
+          Treat a tracking reference as sensitive. It can reveal route and delivery information.
+          Avoid posting it publicly, sending it to an unverified contact, or using a reference that
+          does not belong to your shipment.
+        </p>
+
+        <h2>What this build does</h2>
+        <p>
+          The tracking interface validates the reference format, then explains that live tracking is
+          not connected. No reference is transmitted, stored or matched against a shipment.
+        </p>
+        <p>
+          This is intentional. Showing a placeholder status or invented milestone would be worse
+          than showing an honest empty state.
+        </p>
+      </div>
+
+      <div class="aside-stack">
+        <Notice title="No live provider connected" variant="pending">
+          <p>
+            A future integration should return only verified updates from the responsible carrier or
+            platform, with the source and update time made clear.
+          </p>
+        </Notice>
+        <div class="aside-card">
+          <h3>Quick checks</h3>
+          <ul class="checklist">
+            <li>Confirm you are using the latest reference.</li>
+            <li>Check similar characters such as O and 0, or I and 1.</li>
+            <li>Remove spaces only if the format requires it.</li>
+            <li>Ask the sender if the reference is missing.</li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h3>Still stuck?</h3>
+          <p>
+            The contact form can frame a message, but it is not connected to a receiving service in
+            this build.
+          </p>
+          <p>
+            <a class="link-arrow" href="/contact">
+              Go to contact
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="tracking-help-faq-title">
+    <div class="container container--narrow">
+      <SectionHeading
+        eyebrow="Questions"
+        title="Tracking, answered plainly."
+        id="tracking-help-faq-title"
+      />
+      <FaqList items={trackingHelpFaqs} />
+      <div class="page-hero__actions">
+        <ButtonLink href="/track">Open tracking</ButtonLink>
+        <ButtonLink href="/support" variant="ghost">
+          Back to support
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+</PageLayout>

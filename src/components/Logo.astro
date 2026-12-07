@@ -1,0 +1,17 @@
+---
+import Seal from './Seal.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a class:list={['brand', className]} href="/">
+  <Seal class="brand__mark" size={34} />
+  <span class="brand__text">
+    <span class="brand__name">GTN</span>
+    <span class="brand__descriptor">Global Transport Network</span>
+  </span>
+</a>

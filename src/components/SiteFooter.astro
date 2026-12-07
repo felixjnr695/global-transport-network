@@ -1,0 +1,47 @@
+---
+import Logo from './Logo.astro';
+import { footerGroups } from '../content/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo />
+        <p>
+          International courier and logistics, designed around the details between departure and
+          arrival.
+        </p>
+        <p class="text-small">
+          Service availability, coverage, pricing and legal terms are pending confirmation.
+        </p>
+      </div>
+
+      {footerGroups.map((group) => (
+        <div>
+          <h2 class="footer-heading">{group.title}</h2>
+          <ul class="footer-links">
+            {group.items.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} Global Transport Network. Foundation build, details pending.</p>
+      <p>
+        <a href="/accessibility">Accessibility</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/legal/privacy">Privacy</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/legal/cookies">Cookies</a>
+      </p>
+    </div>
+  </div>
+</footer>

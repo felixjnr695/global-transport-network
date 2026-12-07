@@ -1,0 +1,146 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Notice from '../../components/Notice.astro';
+import { getRelatedServices, services } from '../../content/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const related = getRelatedServices(service);
+---
+
+<PageLayout
+  title={service.name}
+  description={service.summary}
+  eyebrow={service.eyebrow}
+  heading={service.headline}
+  lead={service.summary}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
+    { label: service.name },
+  ]}
+  canonicalPath={`/services/${service.slug}`}
+>
+  <Fragment slot="hero">
+    <div class="page-hero__actions">
+      <ButtonLink href="/quote">Request a quote</ButtonLink>
+      <ButtonLink href="/track" variant="ghost">
+        Track a shipment
+      </ButtonLink>
+    </div>
+  </Fragment>
+
+  <div class="page-body page-body--white">
+    <div class="container split">
+      <div class="prose">
+        {service.intro.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <p>
+          If you are unsure whether this mode fits your shipment, the first step is a conversation
+          about the goods, the route and the timing. No recommendation can be confirmed from this
+          page alone.
+        </p>
+      </div>
+      <div class="aside-stack">
+        <div class="aside-card">
+          <h2>At a glance</h2>
+          <ul>
+            {service.includes.map((item) => (
+              <li>
+                <a href="#what-this-involves">{item.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Notice title="Availability pending" variant="pending">
+          <p>
+            This page is a service description. Coverage, partners, schedules and pricing are
+            pending confirmation and are not live offers.
+          </p>
+        </Notice>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" id="what-this-involves" aria-labelledby="involves-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What this involves"
+        title="The work behind the movement."
+        lead="These are the practical areas a service conversation would cover once the shipment is understood."
+        id="involves-title"
+      />
+      <div class="grid grid--2">
+        {service.includes.map((item, index) => (
+          <div class="card">
+            <span class="card__index">0{index + 1}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <Notice title="What this page does not promise" variant="pending">
+        <ul>
+          {service.boundaries.map((boundary) => (
+            <li>{boundary}</li>
+          ))}
+        </ul>
+        <p>
+          Any commitment requires a confirmed scope, agreed terms and a written arrangement. This
+          page is information, not a quotation. <a href="/contact">Start a conversation</a>.
+        </p>
+      </Notice>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--tight section--white" aria-labelledby="related-title">
+      <div class="container">
+        <SectionHeading eyebrow="Related" title="Other ways to move" id="related-title" />
+        <div class="grid grid--2">
+          {related.map((item, index) => (
+            <ServiceCard service={item} index={index + 1} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="split split--even">
+        <div>
+          <p class="eyebrow">Next step</p>
+          <h2>Tell us what needs to move.</h2>
+          <p class="lead">
+            The quote form captures the essentials. It is not connected yet, so it will confirm that
+            nothing has been sent rather than pretend a request was received.
+          </p>
+        </div>
+        <div class="page-hero__actions">
+          <ButtonLink href="/quote" size="large">
+            Request a quote
+          </ButtonLink>
+          <ButtonLink href="/contact" variant="ghost" size="large">
+            Contact GTN
+          </ButtonLink>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageLayout>

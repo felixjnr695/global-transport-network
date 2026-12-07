@@ -1,0 +1,52 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<PageLayout
+  title="Page Not Found"
+  description="The requested GTN page could not be found. Use the links provided to continue to tracking, services, support or contact."
+  eyebrow="404"
+  heading="This route has no destination."
+  lead="The page you were looking for does not exist or has moved. The journey can continue from one of these routes."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Page not found' }]}
+  canonicalPath="/404"
+  noindex
+>
+  <div class="page-body page-body--white">
+    <div class="container container--narrow">
+      <div class="grid grid--2">
+        <a class="card card--link" href="/">
+          <span class="card__index">01</span>
+          <h2>Return home</h2>
+          <p>Start again from the beginning of the journey.</p>
+          <span class="card__link">Go home</span>
+        </a>
+        <a class="card card--link" href="/services">
+          <span class="card__index">02</span>
+          <h2>Services</h2>
+          <p>Explore sea, air, road and customs coordination.</p>
+          <span class="card__link">View services</span>
+        </a>
+        <a class="card card--link" href="/track">
+          <span class="card__index">03</span>
+          <h2>Track a shipment</h2>
+          <p>Open the tracking interface and its current status.</p>
+          <span class="card__link">Open tracking</span>
+        </a>
+        <a class="card card--link" href="/contact">
+          <span class="card__index">04</span>
+          <h2>Contact</h2>
+          <p>Prepare a message for the team.</p>
+          <span class="card__link">Go to contact</span>
+        </a>
+      </div>
+      <div class="page-hero__actions">
+        <ButtonLink href="/support">Visit support</ButtonLink>
+        <ButtonLink href="/" variant="ghost">
+          Back to home
+        </ButtonLink>
+      </div>
+    </div>
+  </div>
+</PageLayout>

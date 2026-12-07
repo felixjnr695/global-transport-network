@@ -1,0 +1,79 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import FaqList from '../../components/FaqList.astro';
+import Notice from '../../components/Notice.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import { generalFaqs } from '../../content/support';
+---
+
+<PageLayout
+  title="Support"
+  description="GTN support for tracking questions, service enquiries and accessibility feedback. Live message routing and shipment data are not connected in this build."
+  eyebrow="Support"
+  lead="Support should reduce uncertainty. Start with the area that matches your question, and use the honest status notes to understand what this build can and cannot do yet."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Support' }]}
+  canonicalPath="/support"
+>
+  <div class="page-body page-body--white">
+    <div class="container">
+      <div class="grid grid--2">
+        <a class="card card--link" href="/track">
+          <span class="card__index">01</span>
+          <h2>Track a shipment</h2>
+          <p>Check how the tracking interface works and why no live data is shown yet.</p>
+          <span class="card__link">Open tracking</span>
+        </a>
+        <a class="card card--link" href="/support/tracking-help">
+          <span class="card__index">02</span>
+          <h2>Tracking help</h2>
+          <p>Find guidance on references, missing numbers and what tracking will show.</p>
+          <span class="card__link">Read tracking help</span>
+        </a>
+        <a class="card card--link" href="/contact">
+          <span class="card__index">03</span>
+          <h2>Contact</h2>
+          <p>Prepare a message about a service, tracking, accessibility or legal question.</p>
+          <span class="card__link">Go to contact</span>
+        </a>
+        <a class="card card--link" href="/accessibility">
+          <span class="card__index">04</span>
+          <h2>Accessibility</h2>
+          <p>
+            Understand the accessibility approach, current limitations and how to give feedback.
+          </p>
+          <span class="card__link">Read the statement</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="support-faq-title">
+    <div class="container container--narrow">
+      <SectionHeading
+        eyebrow="Common questions"
+        title="Support, without guesswork."
+        id="support-faq-title"
+      />
+      <FaqList items={generalFaqs} />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <Notice title="What is not connected yet" variant="pending">
+        <p>
+          Tracking, quote requests and contact messages do not reach a receiving service in this
+          build. Each form says so after submission rather than pretending to succeed. Direct
+          contact channels are pending confirmation.
+        </p>
+      </Notice>
+      <div class="page-hero__actions">
+        <ButtonLink href="/support/tracking-help">Tracking help</ButtonLink>
+        <ButtonLink href="/contact" variant="ghost">
+          Contact GTN
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,158 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import FormIsland from '../components/FormIsland.tsx';
+import type { FormField } from '../components/FormIsland';
+import Notice from '../components/Notice.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+
+const quoteFields: FormField[] = [
+  {
+    name: 'name',
+    label: 'Your name',
+    type: 'text',
+    required: true,
+    validation: 'name',
+    autoComplete: 'name',
+  },
+  {
+    name: 'email',
+    label: 'Email address',
+    type: 'email',
+    required: true,
+    validation: 'email',
+    autoComplete: 'email',
+  },
+  {
+    name: 'origin',
+    label: 'Origin',
+    type: 'text',
+    required: true,
+    validation: 'required',
+    placeholder: 'City or country',
+  },
+  {
+    name: 'destination',
+    label: 'Destination',
+    type: 'text',
+    required: true,
+    validation: 'required',
+    placeholder: 'City or country',
+  },
+  {
+    name: 'mode',
+    label: 'Preferred transport mode',
+    type: 'select',
+    required: true,
+    validation: 'mode',
+    options: [
+      { value: 'sea', label: 'Sea freight' },
+      { value: 'air', label: 'Air freight' },
+      { value: 'road', label: 'Road freight' },
+      { value: 'not-sure', label: 'Not sure — advise me' },
+    ],
+  },
+  {
+    name: 'details',
+    label: 'Shipment details',
+    type: 'textarea',
+    required: true,
+    validation: 'message',
+    hint: 'Include the goods, approximate weight or volume, dimensions and ideal timing. Do not include sensitive personal data.',
+    placeholder: 'Describe what needs to move and when.',
+    rows: 6,
+    full: true,
+  },
+];
+---
+
+<PageLayout
+  title="Request a Quote"
+  description="Describe a shipment to GTN. The quote interface captures the essentials, but it is not connected to a receiving service in this build."
+  eyebrow="Request a quote"
+  lead="A useful quote begins with a clear description of the movement. Share the essentials here; the form will confirm that no request has been transmitted while the service is not connected."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Request a quote' }]}
+  canonicalPath="/quote"
+>
+  <div class="page-body page-body--white">
+    <div class="container support-grid">
+      <div class="form-card">
+        <h2>Shipment details</h2>
+        <FormIsland
+          client:visible
+          formId="quote"
+          kind="quote"
+          submitLabel="Prepare quote request"
+          statusTitle="Quote request not sent"
+          fields={quoteFields}
+          twoColumn
+          note="No details are transmitted or stored in this build. Nothing here creates a booking."
+        />
+      </div>
+
+      <div class="aside-stack">
+        <Notice title="No quote is generated yet" variant="pending">
+          <p>
+            The quote interface is a structured front end for a future service. It validates the
+            fields, then states clearly that no request has been received.
+          </p>
+        </Notice>
+        <div class="aside-card">
+          <h3>What to prepare</h3>
+          <ul class="checklist">
+            <li>What the goods are and whether they need special handling.</li>
+            <li>Approximate weight, dimensions and number of pieces.</li>
+            <li>Collection and delivery locations.</li>
+            <li>The earliest and latest acceptable dates.</li>
+            <li>Who is responsible for duties and taxes, if known.</li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h3>Prefer to talk it through?</h3>
+          <p>
+            Use the contact page to frame a question. Contact routing is also pending in this build.
+          </p>
+          <p>
+            <a class="link-arrow" href="/contact">
+              Go to contact
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="quote-next-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What happens next"
+        title="No shortcuts to a commitment."
+        lead="A quote is only meaningful when availability, routing, handling and terms have been checked."
+        id="quote-next-title"
+      />
+      <div class="grid grid--3">
+        <div class="card">
+          <span class="card__index">01</span>
+          <h3>Review</h3>
+          <p>The movement is reviewed for mode, route and any restrictions that may apply.</p>
+        </div>
+        <div class="card">
+          <span class="card__index">02</span>
+          <h3>Clarify</h3>
+          <p>Missing details are resolved before any figure or transit expectation is offered.</p>
+        </div>
+        <div class="card">
+          <span class="card__index">03</span>
+          <h3>Confirm in writing</h3>
+          <p>Any quotation and its conditions would be issued by the responsible legal entity.</p>
+        </div>
+      </div>
+      <div class="page-hero__actions">
+        <ButtonLink href="/services">Explore the services</ButtonLink>
+        <ButtonLink href="/legal/restricted-items" variant="ghost">
+          Check restricted items
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+</PageLayout>

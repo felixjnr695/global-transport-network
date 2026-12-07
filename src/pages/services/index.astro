@@ -1,0 +1,91 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Notice from '../../components/Notice.astro';
+import { services } from '../../content/services';
+---
+
+<PageLayout
+  title="Services"
+  description="Explore GTN's approach to sea, air and road freight, plus customs coordination. Availability, coverage and commercial terms are pending confirmation."
+  eyebrow="Services"
+  lead="Four connected capabilities. Sea, air and road move the goods; customs coordination helps them cross borders with fewer surprises. Availability and coverage are being confirmed."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
+  canonicalPath="/services"
+>
+  <Fragment slot="hero">
+    <div class="page-hero__actions">
+      <ButtonLink href="/quote">Request a quote</ButtonLink>
+      <ButtonLink href="/track" variant="ghost">
+        Track a shipment
+      </ButtonLink>
+    </div>
+  </Fragment>
+
+  <div class="page-body page-body--white">
+    <div class="container">
+      <h2 class="visually-hidden">Our services</h2>
+      <div class="grid grid--2">
+        {services.map((service, index) => (
+          <ServiceCard service={service} index={index + 1} />
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="service-process-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How it begins"
+        title="A conversation before a commitment."
+        lead="No route, price or transit promise is made until the shipment is understood and the operating details are confirmed."
+        id="service-process-title"
+      />
+      <div class="grid grid--3">
+        <div class="card">
+          <span class="card__index">01</span>
+          <h3>Describe the movement</h3>
+          <p>
+            Share the origin, destination, goods, timing and any constraints. The quote form is the
+            starting point, though it is not yet connected to a receiving service.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card__index">02</span>
+          <h3>Confirm what is possible</h3>
+          <p>
+            Availability, mode, routing and handling requirements must be checked against reality
+            before anything is promised.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card__index">03</span>
+          <h3>Agree before movement</h3>
+          <p>
+            Terms, responsibilities and costs are agreed in writing before a shipment is accepted.
+            This website does not create a booking.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <Notice title="Service availability is still being confirmed" variant="pending">
+        <p>
+          GTN's operating model, covered lanes, transit commitments and pricing are not yet
+          published. The pages in this section explain how each mode is approached, not what is
+          available to book today.
+        </p>
+        <p>
+          <a class="link-arrow" href="/contact">
+            Ask a question
+          </a>
+        </p>
+      </Notice>
+    </div>
+  </section>
+</PageLayout>

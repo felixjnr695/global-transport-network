@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Notice from '../components/Notice.astro';
+import Seal from '../components/Seal.astro';
+import FormIsland from '../components/FormIsland.tsx';
+import type { FormField } from '../components/FormIsland';
+import { services } from '../content/services';
+import { SITE } from '../content/site';
+
+const trackingFields: FormField[] = [
+  {
+    name: 'trackingReference',
+    label: 'Tracking reference',
+    type: 'text',
+    required: true,
+    validation: 'tracking',
+    placeholder: 'Enter your reference',
+    hint: 'Usually found on your booking confirmation. This build does not send it anywhere.',
+    autoComplete: 'off',
+    full: true,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  description: SITE.description,
+  inLanguage: 'en',
+  url: Astro.site ? new URL('/', Astro.site).toString() : undefined,
+};
+---
+
+<BaseLayout
+  title="Your World. Connected."
+  description="Global Transport Network (GTN) presents its approach to international courier and logistics across sea, air and road freight, with customs coordination and a shipment tracking interface."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+  skipLinks={[
+    { label: 'Skip cinematic experience', href: '#destination' },
+    { label: 'Skip to main content', href: '#main' },
+  ]}
+>
+  <section class="scene scene-threshold" aria-labelledby="scene-01-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-kicker">Global Transport Network</p>
+        <h1 class="hero-title" id="scene-01-title">
+          Your World. <em>Connected.</em>
+        </h1>
+        <p class="hero-lead">
+          International courier and logistics, built around the details between departure and
+          arrival. One network. Every handover with intention.
+        </p>
+        <div class="hero-actions">
+          <ButtonLink href="/track" size="large">
+            Track a shipment
+          </ButtonLink>
+          <ButtonLink href="/quote" variant="ghost-light" size="large">
+            Request a quote
+          </ButtonLink>
+        </div>
+        <p class="hero-meta">
+          <span>Sea</span>
+          <span>Air</span>
+          <span>Road</span>
+          <span>Customs</span>
+        </p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <Seal class="hero-visual__seal" size={360} />
+        <p class="hero-visual__caption">Seven scenes. One journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene section" aria-labelledby="scene-02-title">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Scene 02 — The shipment</p>
+        <h2 class="pullquote" id="scene-02-title">
+          Every shipment has a destination. <em>Every detail matters.</em>
+        </h2>
+      </div>
+      <div class="stack-lg">
+        <div class="prose">
+          <p class="lead">
+            A shipment is never just cargo. It is a commitment made by someone who needs it to
+            arrive, and a promise kept by everyone who moves it along the way.
+          </p>
+          <p>
+            The difference between a smooth journey and a difficult one is rarely one dramatic
+            moment. It is a collection time confirmed, a document checked, a handover understood.
+            GTN is being built around those details.
+          </p>
+        </div>
+        <div class="grid grid--3">
+          <div class="card">
+            <span class="card__index">01</span>
+            <h3>Departure</h3>
+            <p>
+              Collection, export preparation and the first handover, aligned before the journey
+              begins.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card__index">02</span>
+            <h3>Transit</h3>
+            <p>
+              The mode, route and checks that carry a shipment between its beginning and its end.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card__index">03</span>
+            <h3>Arrival</h3>
+            <p>Release, delivery and the confirmation that someone has been waiting for.</p>
+          </div>
+        </div>
+        <p>
+          <a class="link-arrow" href="/services">
+            Explore the services
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--white section" aria-labelledby="scene-03-title">
+    <div class="container stack-lg">
+      <SectionHeading
+        eyebrow="Scene 03 — The method"
+        title="A method for every movement."
+        lead="Sea, air and road answer different questions. The right choice depends on the route, the timing, the goods and what happens at each end."
+        id="scene-03-title"
+      />
+      <div class="service-list">
+        {services.map((service, index) => (
+          <div class="service-row">
+            <div class="service-row__head">
+              <span class="service-row__index">0{index + 1}</span>
+              <h3 class="service-row__name">{service.name}</h3>
+            </div>
+            <p class="service-row__desc">{service.summary}</p>
+            <a
+              class="service-row__link"
+              href={`/services/${service.slug}`}
+              aria-label={`Explore ${service.name}`}
+            >
+              Explore
+            </a>
+          </div>
+        ))}
+      </div>
+      <Notice title="These are alternatives, not copies">
+        <p>
+          Sea, air and road are distinct methods, and customs coordination runs across all three. No
+          single mode is presented as the default for every shipment.
+        </p>
+      </Notice>
+    </div>
+  </section>
+
+  <section class="scene scene--deep section" aria-labelledby="scene-04-title">
+    <div class="container split split--even">
+      <div>
+        <p class="eyebrow">Scene 04 — The invisible work</p>
+        <h2 id="scene-04-title">
+          A quiet network. <span class="display-italic">A visible hand.</span>
+        </h2>
+        <p class="lead">
+          Most of logistics happens between the milestones: the decisions, checks and conversations
+          that keep a journey from becoming a surprise.
+        </p>
+        <p class="muted">
+          This describes the service standard GTN is being built to meet. It is not a claim of live
+          coverage, partners or operating history. Those details are pending confirmation.
+        </p>
+      </div>
+      <ul class="checklist">
+        <li>Route and mode decisions made before the first handover.</li>
+        <li>Documentation reviewed while there is still time to correct it.</li>
+        <li>Border and clearance requirements identified early, not at arrival.</li>
+        <li>Exceptions raised to the people who can act on them.</li>
+        <li>Delivery expectations aligned with the person receiving the goods.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene section" aria-labelledby="scene-05-title">
+    <div class="container stack-lg">
+      <SectionHeading
+        eyebrow="Scene 05 — The journey"
+        title="From departure to destination, we keep things moving."
+        lead="A shipment may travel by sea, air or road. The mode should follow the route and the requirement, never a habit."
+        id="scene-05-title"
+      />
+
+      <div class="journey">
+        <div class="journey__head">
+          <h3>An illustrative journey</h3>
+          <span class="journey__mode">Route-appropriate mode · not live shipment data</span>
+        </div>
+        <div class="journey__track">
+          <div class="journey__stop">
+            <span class="journey__dot" aria-hidden="true"></span>
+            <div>
+              <span class="journey__label">Departure</span>
+              <span class="journey__detail">Collection and export preparation.</span>
+            </div>
+          </div>
+          <div class="journey__stop">
+            <span class="journey__dot" aria-hidden="true"></span>
+            <div>
+              <span class="journey__label">First handover</span>
+              <span class="journey__detail">Port, airport or road hub — whichever fits.</span>
+            </div>
+          </div>
+          <div class="journey__stop">
+            <span class="journey__dot" aria-hidden="true"></span>
+            <div>
+              <span class="journey__label">In transit</span>
+              <span class="journey__detail">Sea for volume, air for urgency, road for reach.</span>
+            </div>
+          </div>
+          <div class="journey__stop">
+            <span class="journey__dot" aria-hidden="true"></span>
+            <div>
+              <span class="journey__label">Arrival</span>
+              <span class="journey__detail">Import checks, release and onward planning.</span>
+            </div>
+          </div>
+          <div class="journey__stop">
+            <span class="journey__dot" aria-hidden="true"></span>
+            <div>
+              <span class="journey__label">Destination</span>
+              <span class="journey__detail">Final delivery and confirmed handover.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Notice title="No default route, no automatic answer">
+        <p>
+          A short regional movement may stay on the road. A time-critical long-haul consignment may
+          fly. A high-volume movement may sail. The recommended mode is confirmed per shipment once
+          the details are known.
+        </p>
+      </Notice>
+    </div>
+  </section>
+
+  <section class="scene scene--white section" aria-labelledby="scene-06-title">
+    <div class="container quote-block">
+      <div class="quote-block__body stack-lg">
+        <p class="eyebrow">Scene 06 — The reason</p>
+        <h2 class="pullquote" id="scene-06-title">
+          The destination was never just a place. <em>It was someone's expectation.</em>
+        </h2>
+        <p class="lead">
+          A promise kept. A deadline met. A first order that arrives when it was needed. The weight
+          of a shipment is carried by the people waiting for it.
+        </p>
+        <p class="text-small muted">
+          That expectation is the standard this brand is being built to meet. It is not a claim of
+          perfect performance, but a reason to care about the details.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="scene scene--dark section"
+    id="destination"
+    tabindex="-1"
+    aria-labelledby="scene-07-title"
+  >
+    <div class="container arrival-grid">
+      <div class="arrival-copy stack-lg">
+        <div>
+          <p class="eyebrow">Scene 07 — The arrival</p>
+          <h2 id="scene-07-title">Where is your shipment?</h2>
+          <p class="lead">
+            Enter a tracking reference to see how the tracking experience is structured. Live
+            tracking is not connected in this build, so no shipment status will be returned.
+          </p>
+        </div>
+        <ul class="checklist">
+          <li>Use the reference from your booking confirmation.</li>
+          <li>Do not share a reference publicly.</li>
+          <li>Nothing entered here is sent or stored.</li>
+        </ul>
+        <p class="text-small">
+          <a href="/support/tracking-help">Tracking help</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/contact">Contact support</a>
+        </p>
+      </div>
+
+      <div class="form-card">
+        <h3>Track a shipment</h3>
+        <FormIsland
+          client:visible
+          formId="home-tracking"
+          kind="tracking"
+          submitLabel="Check tracking"
+          statusTitle="Tracking not connected"
+          fields={trackingFields}
+          note="This interface is prepared for a future integration. It does not contact a carrier."
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

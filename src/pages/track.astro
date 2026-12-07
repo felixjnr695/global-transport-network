@@ -1,0 +1,120 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import FormIsland from '../components/FormIsland.tsx';
+import type { FormField } from '../components/FormIsland';
+import FaqList from '../components/FaqList.astro';
+import Notice from '../components/Notice.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import { trackingHelpFaqs } from '../content/support';
+
+const trackingFields: FormField[] = [
+  {
+    name: 'trackingReference',
+    label: 'Tracking reference',
+    type: 'text',
+    required: true,
+    validation: 'tracking',
+    placeholder: 'Enter your reference',
+    hint: 'Use the reference from your booking confirmation. Avoid guessing or sharing it publicly.',
+    autoComplete: 'off',
+    full: true,
+  },
+];
+---
+
+<PageLayout
+  title="Track a Shipment"
+  description="Use the GTN tracking interface to understand how shipment status will be shown. Live tracking is not connected in this build."
+  eyebrow="Shipment tracking"
+  lead="Tracking should answer a simple question without creating false certainty. This interface is prepared for a future provider connection, and it will tell you plainly when no live data is available."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Track a shipment' }]}
+  canonicalPath="/track"
+>
+  <div class="page-body page-body--white">
+    <div class="container support-grid">
+      <div class="form-card">
+        <h2>Track a shipment</h2>
+        <FormIsland
+          client:visible
+          formId="track"
+          kind="tracking"
+          submitLabel="Check tracking"
+          statusTitle="Tracking not connected"
+          fields={trackingFields}
+          note="Nothing entered here is transmitted or stored in this build."
+        />
+      </div>
+
+      <div class="aside-stack">
+        <Notice title="Live data is not connected" variant="pending">
+          <p>
+            A carrier or platform provider has not yet been connected. The form validates a
+            reference, then explains that no live shipment data can be shown.
+          </p>
+        </Notice>
+        <div class="aside-card">
+          <h3>Before you start</h3>
+          <ul class="checklist">
+            <li>Find the reference on your booking confirmation.</li>
+            <li>Check for similar characters such as O and 0.</li>
+            <li>Do not use a reference that is not yours.</li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h3>Need help?</h3>
+          <p>
+            The tracking help page explains what a reference is and what to do when the number is
+            missing.
+          </p>
+          <p>
+            <a class="link-arrow" href="/support/tracking-help">
+              Read tracking help
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="tracking-steps-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How it will work"
+        title="A controlled tracking experience."
+        lead="The interface is deliberately honest about its state. When a provider is connected, it will follow the same visible steps."
+        id="tracking-steps-title"
+      />
+      <div class="grid grid--3">
+        <div class="card">
+          <span class="card__index">01</span>
+          <h3>Reference checked</h3>
+          <p>The reference is validated for format before anything else happens.</p>
+        </div>
+        <div class="card">
+          <span class="card__index">02</span>
+          <h3>Provider queried</h3>
+          <p>A future connection would query the responsible carrier or platform.</p>
+        </div>
+        <div class="card">
+          <span class="card__index">03</span>
+          <h3>Status shown</h3>
+          <p>Only verified updates would be displayed, with the source and time made clear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--white" aria-labelledby="tracking-faq-title">
+    <div class="container container--narrow">
+      <SectionHeading eyebrow="Questions" title="Tracking help" id="tracking-faq-title" />
+      <FaqList items={trackingHelpFaqs} />
+      <div class="page-hero__actions">
+        <ButtonLink href="/support/tracking-help">More tracking help</ButtonLink>
+        <ButtonLink href="/contact" variant="ghost">
+          Contact support
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+</PageLayout>

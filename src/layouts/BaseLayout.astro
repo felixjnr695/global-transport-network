@@ -1,0 +1,118 @@
+---
+import '@fontsource/fraunces/latin-400.css';
+import '@fontsource/fraunces/latin-400-italic.css';
+import '@fontsource/fraunces/latin-500.css';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/global.css';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../content/site';
+
+interface SkipLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: string;
+  skipLinks?: SkipLink[];
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  ogType = 'website',
+  skipLinks = [{ label: 'Skip to content', href: '#main' }],
+  jsonLd,
+} = Astro.props;
+
+const pageTitle = `${title} — ${SITE.name}`;
+const canonical = new URL(canonicalPath, Astro.site ?? Astro.url.origin).toString();
+const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : null;
+---
+
+<!doctype html>
+<html lang="en" data-motion="full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      (function () {
+        try {
+          var mode = window.localStorage.getItem('gtn:motion');
+          var paused = window.localStorage.getItem('gtn:motion:paused') === 'true';
+          if (mode !== 'reduced' && mode !== 'full') {
+            mode = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'reduced'
+              : 'full';
+          }
+          document.documentElement.setAttribute('data-motion', paused ? 'paused' : mode);
+        } catch (error) {
+          document.documentElement.setAttribute('data-motion', 'full');
+        }
+      })();
+    </script>
+    {jsonLdString && <script type="application/ld+json" set:html={jsonLdString} />}
+  </head>
+  <body>
+    <nav class="skip-links" aria-label="Skip links">
+      {skipLinks.map((link) => (
+        <a class="skip-link" href={link.href}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script is:inline>
+      document.addEventListener('click', function (event) {
+        document
+          .querySelectorAll('details.nav-dropdown[open], details.mobile-menu[open]')
+          .forEach(function (details) {
+            if (details instanceof HTMLElement && !details.contains(event.target)) {
+              details.open = false;
+            }
+          });
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        document
+          .querySelectorAll('details.nav-dropdown[open], details.mobile-menu[open]')
+          .forEach(function (details) {
+            if (!(details instanceof HTMLElement)) return;
+            details.open = false;
+            var summary = details.querySelector('summary');
+            if (summary instanceof HTMLElement) summary.focus();
+          });
+      });
+    </script>
+  </body>
+</html>

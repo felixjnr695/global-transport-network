@@ -1,0 +1,62 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Seal from '../components/Seal.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface SkipLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  heading?: string;
+  lead?: string;
+  breadcrumbs?: Crumb[];
+  canonicalPath?: string;
+  noindex?: boolean;
+  skipLinks?: SkipLink[];
+  heroMark?: boolean;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  heading,
+  lead,
+  breadcrumbs,
+  canonicalPath,
+  noindex,
+  skipLinks,
+  heroMark = true,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  noindex={noindex}
+  skipLinks={skipLinks}
+>
+  <header class="page-hero">
+    {heroMark && <Seal class="page-hero__mark" size={480} />}
+    <div class="container page-hero__inner">
+      {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{heading ?? title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot name="hero" />
+    </div>
+  </header>
+
+  <slot />
+</BaseLayout>

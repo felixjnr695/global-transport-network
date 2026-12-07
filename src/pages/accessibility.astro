@@ -1,0 +1,126 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Notice from '../components/Notice.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<PageLayout
+  title="Accessibility"
+  description="GTN's accessibility approach and target of WCAG 2.2 AA, including motion controls, keyboard support and known limitations in this foundation build."
+  eyebrow="Accessibility"
+  lead="The target is WCAG 2.2 AA. This statement describes what has been implemented, what has not yet been independently verified, and how to give feedback."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Accessibility' }]}
+  canonicalPath="/accessibility"
+>
+  <div class="page-body page-body--white">
+    <div class="container split">
+      <div class="prose">
+        <h2>Our target</h2>
+        <p>
+          This website is being built with WCAG 2.2 Level AA as its accessibility target. That is a
+          target, not a claim of conformance. The site has not yet undergone an independent
+          accessibility audit, and this foundation build will continue to change.
+        </p>
+
+        <h2>What is implemented</h2>
+        <ul>
+          <li>Semantic landmarks, headings and lists, with a skip link to the main content.</li>
+          <li>Visible keyboard focus and controls that can be operated without a pointer.</li>
+          <li>Reduced-motion support through operating-system preference and on-page controls.</li>
+          <li>An explicit pause control for non-essential motion.</li>
+          <li>Responsive layouts intended to reflow without horizontal scrolling.</li>
+          <li>Form labels, hints and inline error messages associated with their fields.</li>
+          <li>Honest empty and unconnected states instead of simulated live data.</li>
+          <li>No autoplaying cinematic animation in this stage of the build.</li>
+        </ul>
+
+        <h2>Motion controls</h2>
+        <p>
+          The header and mobile menu include controls to reduce or pause non-essential motion. The
+          choice is stored in the browser and applied before the page paints. The site also follows
+          the operating-system reduced-motion preference when no manual choice has been made.
+        </p>
+        <p>
+          Pausing is designed to freeze future cinematic motion rather than merely hide it. Any
+          future animation layer must respect the same preference and pause state.
+        </p>
+
+        <h2>Known limitations</h2>
+        <ul>
+          <li>No independent accessibility audit has been completed yet.</li>
+          <li>Tracking, quote and contact forms are not connected to receiving services.</li>
+          <li>Legal pages are drafts and remain subject to legal review.</li>
+          <li>Some content depends on business facts that have not been confirmed.</li>
+        </ul>
+      </div>
+
+      <div class="aside-stack">
+        <Notice title="Feedback is welcome" variant="pending">
+          <p>
+            If something creates a barrier, describe the page, the task and what happened. The
+            contact form is available, but message routing is not connected in this build.
+          </p>
+        </Notice>
+        <div class="aside-card">
+          <h2>Keyboard basics</h2>
+          <ul class="checklist">
+            <li>
+              <span>Tab moves focus forward; Shift + Tab moves back.</span>
+            </li>
+            <li>
+              <span>Enter activates links and buttons.</span>
+            </li>
+            <li>
+              <span>Space toggles disclosure controls such as FAQs.</span>
+            </li>
+            <li>
+              <span>Escape closes open navigation menus.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h2>Contact</h2>
+          <p>Use the contact page to report an accessibility issue.</p>
+          <p>
+            <a class="link-arrow" href="/contact">
+              Go to contact
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="a11y-commitments-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Commitments"
+        title="Accessibility is part of the build, not a final coat of paint."
+        id="a11y-commitments-title"
+      />
+      <div class="grid grid--3">
+        <div class="card">
+          <h3>Design for focus</h3>
+          <p>Every interactive element should have a clear purpose and a visible keyboard state.</p>
+        </div>
+        <div class="card">
+          <h3>Respect user settings</h3>
+          <p>Motion, zoom and text resizing should not make the experience harder to use.</p>
+        </div>
+        <div class="card">
+          <h3>Test with real tasks</h3>
+          <p>
+            Accessibility checks belong in the test suite and in the review of every new feature.
+          </p>
+        </div>
+      </div>
+      <div class="page-hero__actions">
+        <ButtonLink href="/support">Visit support</ButtonLink>
+        <ButtonLink href="/legal/privacy" variant="ghost">
+          Read privacy draft
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+</PageLayout>

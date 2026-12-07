@@ -1,0 +1,133 @@
+---
+import Logo from './Logo.astro';
+import ButtonLink from './ButtonLink.astro';
+import MotionControls from './MotionControls.tsx';
+import { companyNav, legalNav, serviceNav, supportNav } from '../content/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  path === href || (href !== '/' && path.startsWith(`${href}/`)) ? 'page' : undefined;
+const servicesActive = path === '/services' || path.startsWith('/services/');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <Logo />
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <a class="nav-link" href="/track" aria-current={isActive('/track')}>
+        Track
+      </a>
+      <details class="nav-dropdown">
+        <summary class="nav-summary" data-active={servicesActive ? 'true' : undefined}>
+          Services
+        </summary>
+        <div class="nav-dropdown__panel">
+          <a class="nav-dropdown__link" href="/services">
+            <span class="nav-dropdown__label">All services</span>
+            <span class="nav-dropdown__desc">Compare sea, air, road and customs coordination.</span>
+          </a>
+          {serviceNav.map((item) => (
+            <a class="nav-dropdown__link" href={item.href}>
+              <span class="nav-dropdown__label">{item.label}</span>
+              <span class="nav-dropdown__desc">{item.description}</span>
+            </a>
+          ))}
+        </div>
+      </details>
+      <a class="nav-link" href="/support" aria-current={isActive('/support')}>
+        Support
+      </a>
+      <a class="nav-link" href="/about" aria-current={isActive('/about')}>
+        Company
+      </a>
+      <a class="nav-link" href="/contact" aria-current={isActive('/contact')}>
+        Contact
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-motion">
+        <MotionControls client:idle />
+      </div>
+      <ButtonLink href="/quote" size="small" class="header-quote">
+        Request a quote
+      </ButtonLink>
+    </div>
+
+    <details class="mobile-menu">
+      <summary>
+        <span class="mobile-menu__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        Menu
+      </summary>
+      <div class="mobile-menu__panel">
+        <div class="mobile-menu__group">
+          <p class="mobile-menu__title">Shipments</p>
+          <a class="mobile-menu__link" href="/track" aria-current={isActive('/track')}>
+            Track a shipment
+          </a>
+          <a class="mobile-menu__link" href="/quote" aria-current={isActive('/quote')}>
+            Request a quote
+          </a>
+          <a class="mobile-menu__link" href="/contact" aria-current={isActive('/contact')}>
+            Contact
+          </a>
+        </div>
+        <div class="mobile-menu__group">
+          <p class="mobile-menu__title">Services</p>
+          <a class="mobile-menu__link" href="/services" aria-current={isActive('/services')}>
+            All services
+          </a>
+          {serviceNav.map((item) => (
+            <a class="mobile-menu__link" href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div class="mobile-menu__group">
+          <p class="mobile-menu__title">Company</p>
+          {companyNav.map((item) => (
+            <a class="mobile-menu__link" href={item.href} aria-current={isActive(item.href)}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div class="mobile-menu__group">
+          <p class="mobile-menu__title">Support</p>
+          {supportNav.map((item) => (
+            <a class="mobile-menu__link" href={item.href} aria-current={isActive(item.href)}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div class="mobile-menu__group">
+          <p class="mobile-menu__title">Legal</p>
+          {legalNav.map((item) => (
+            <a class="mobile-menu__link" href={item.href} aria-current={isActive(item.href)}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div class="mobile-menu__motion">
+          <MotionControls client:idle stacked />
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <nav class="mobile-quick" aria-label="Quick actions">
+    <a href="/track" aria-current={isActive('/track')}>
+      Track
+    </a>
+    <a href="/quote" aria-current={isActive('/quote')}>
+      Quote
+    </a>
+    <a href="/contact" aria-current={isActive('/contact')}>
+      Contact
+    </a>
+  </nav>
+</header>

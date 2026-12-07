@@ -1,0 +1,165 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import FormIsland from '../components/FormIsland.tsx';
+import type { FormField } from '../components/FormIsland';
+import Notice from '../components/Notice.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import { CONTACT_CHANNELS, PENDING_BUSINESS_DETAILS } from '../content/site';
+
+const contactFields: FormField[] = [
+  {
+    name: 'name',
+    label: 'Your name',
+    type: 'text',
+    required: true,
+    validation: 'name',
+    autoComplete: 'name',
+  },
+  {
+    name: 'email',
+    label: 'Email address',
+    type: 'email',
+    required: true,
+    validation: 'email',
+    autoComplete: 'email',
+  },
+  {
+    name: 'topic',
+    label: 'Topic',
+    type: 'select',
+    required: true,
+    validation: 'required',
+    options: [
+      { value: 'general', label: 'General enquiry' },
+      { value: 'tracking', label: 'Tracking question' },
+      { value: 'quote', label: 'Quote follow-up' },
+      { value: 'accessibility', label: 'Accessibility feedback' },
+      { value: 'privacy', label: 'Privacy or legal question' },
+    ],
+    full: true,
+  },
+  {
+    name: 'message',
+    label: 'Message',
+    type: 'textarea',
+    required: true,
+    validation: 'message',
+    hint: 'Do not include passwords, payment details or sensitive personal information.',
+    placeholder: 'How can we help?',
+    rows: 6,
+    full: true,
+  },
+];
+
+const channelsPending =
+  CONTACT_CHANNELS.email === null &&
+  CONTACT_CHANNELS.phone === null &&
+  CONTACT_CHANNELS.address === null;
+---
+
+<PageLayout
+  title="Contact"
+  description="Contact GTN about services, tracking, accessibility or legal questions. Direct contact channels and message routing are pending confirmation in this build."
+  eyebrow="Contact"
+  lead="A clear route to the right person matters as much as the shipment itself. The contact form is prepared, but direct channels and message routing are still being confirmed."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+  canonicalPath="/contact"
+>
+  <div class="page-body page-body--white">
+    <div class="container support-grid">
+      <div class="form-card">
+        <h2>Send a message</h2>
+        <FormIsland
+          client:visible
+          formId="contact"
+          kind="contact"
+          submitLabel="Prepare message"
+          statusTitle="Message not sent"
+          fields={contactFields}
+          twoColumn
+          note="No message is transmitted or stored in this build."
+        />
+      </div>
+
+      <div class="aside-stack">
+        {channelsPending && (
+          <Notice title="Contact channels are being confirmed" variant="pending">
+            <p>
+              Telephone, email and postal details have not been published yet. They will be added
+              only once verified.
+            </p>
+          </Notice>
+        )}
+        <div class="aside-card">
+          <h3>Still to be confirmed</h3>
+          <ul>
+            {PENDING_BUSINESS_DETAILS.slice(0, 4).map((detail) => (
+              <li>{detail}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h3>Urgent shipment issues</h3>
+          <p>
+            No monitored urgent channel is live on this website. Do not rely on the form for a
+            time-critical problem.
+          </p>
+        </div>
+        <div class="aside-card">
+          <h3>Other routes</h3>
+          <ul>
+            <li>
+              <a href="/support/tracking-help">Tracking help</a>
+            </li>
+            <li>
+              <a href="/accessibility">Accessibility</a>
+            </li>
+            <li>
+              <a href="/legal/privacy">Privacy notice (draft)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="contact-topics-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Before you write"
+        title="The quickest way to a useful answer."
+        lead="Include the context that helps someone respond without a round of clarifying questions."
+        id="contact-topics-title"
+      />
+      <div class="grid grid--3">
+        <div class="card">
+          <h3>Service questions</h3>
+          <p>
+            Say which mode you are considering, the origin and destination, and what needs to move.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Tracking questions</h3>
+          <p>
+            Describe the issue without posting a full reference publicly. Never send a reference to
+            an unverified contact.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Accessibility feedback</h3>
+          <p>
+            Name the page, the task and the barrier you encountered. Specific detail makes the issue
+            easier to fix.
+          </p>
+        </div>
+      </div>
+      <div class="page-hero__actions">
+        <ButtonLink href="/support">Visit the support hub</ButtonLink>
+        <ButtonLink href="/track" variant="ghost">
+          Track a shipment
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+</PageLayout>

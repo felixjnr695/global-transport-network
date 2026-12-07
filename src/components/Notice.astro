@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  variant?: 'info' | 'pending';
+  icon?: string;
+}
+
+const { title, variant = 'info', icon } = Astro.props;
+---
+
+<aside class:list={['notice', variant === 'pending' && 'notice--pending']}>
+  <span class="notice__icon" aria-hidden="true">
+    {icon ?? (variant === 'pending' ? '!' : 'i')}
+  </span>
+  <div>
+    <p class="notice__title">{title}</p>
+    <slot />
+  </div>
+</aside>

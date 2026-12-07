@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'dark' | 'ghost' | 'ghost-light';
+  size?: 'small' | 'large';
+  class?: string;
+}
+
+const { href, variant = 'primary', size, class: className } = Astro.props;
+const variantClass = variant === 'primary' ? undefined : `btn--${variant}`;
+const sizeClass = size ? `btn--${size}` : undefined;
+---
+
+<a href={href} class:list={['btn', variantClass, sizeClass, className]}>
+  <slot />
+</a>

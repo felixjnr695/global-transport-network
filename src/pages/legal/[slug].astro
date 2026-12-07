@@ -1,0 +1,96 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Notice from '../../components/Notice.astro';
+import { legalNav } from '../../content/site';
+import { LEGAL_REVIEW_NOTICE, legalPages } from '../../content/legal';
+
+export function getStaticPaths() {
+  return legalPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const otherPages = legalNav.filter((item) => item.href !== `/legal/${page.slug}`);
+---
+
+<PageLayout
+  title={page.title}
+  description={page.description}
+  eyebrow="Legal"
+  heading={page.title}
+  lead="A working page prepared for legal review. Final wording depends on the confirmed legal entity, jurisdiction and approved policy terms."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Legal' }, { label: page.title }]}
+  canonicalPath={`/legal/${page.slug}`}
+  noindex
+>
+  <div class="page-body page-body--white">
+    <div class="container split">
+      <div class="prose">
+        <Notice title="Draft for legal review" variant="pending">
+          <p>{LEGAL_REVIEW_NOTICE}</p>
+        </Notice>
+
+        {page.sections.map((section, index) => {
+          const sectionId = `${page.slug}-section-${index + 1}`;
+          return (
+            <section aria-labelledby={sectionId}>
+              <h2 id={sectionId}>{section.heading}</h2>
+              {section.body.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.list && (
+                <ul>
+                  {section.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        })}
+      </div>
+
+      <aside class="aside-stack" aria-label="Legal navigation">
+        <div class="aside-card">
+          <h2>Legal pages</h2>
+          <ul>
+            {legalNav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.href === `/legal/${page.slug}` ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h2>Questions</h2>
+          <p>
+            Send a legal or privacy question through the contact form. Message routing is not
+            connected in this build.
+          </p>
+          <p>
+            <a class="link-arrow" href="/contact">
+              Go to contact
+            </a>
+          </p>
+        </div>
+        <div class="aside-card">
+          <h2>Related</h2>
+          <ul>
+            {otherPages.slice(0, 3).map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</PageLayout>

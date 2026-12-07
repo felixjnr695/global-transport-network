@@ -1,0 +1,96 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Notice from '../components/Notice.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<PageLayout
+  title="Careers"
+  description="GTN careers. No open roles are listed yet; future openings will be published here with clear scope, location and process."
+  eyebrow="Careers"
+  lead="No open roles are listed yet. When they are, they will appear here with a clear scope, location and process."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Careers' }]}
+  canonicalPath="/careers"
+>
+  <div class="page-body page-body--white">
+    <div class="container split">
+      <div class="prose">
+        <h2>A foundation, not a hiring page</h2>
+        <p>
+          GTN is still establishing its legal identity, operating locations and service scope.
+          Publishing roles before those details exist would create expectations the business cannot
+          yet meet.
+        </p>
+        <p>
+          This page exists so that careers have an honest home. It does not list invented vacancies,
+          team sizes or benefits.
+        </p>
+
+        <h2>When roles open</h2>
+        <p>
+          Each listing will state the responsibilities, the location or working arrangement, the
+          application process and the timeline. Until then, no application is being accepted.
+        </p>
+      </div>
+
+      <div class="aside-stack">
+        <Notice title="No open roles" variant="pending">
+          <p>
+            There is nothing to apply to at this stage. A speculative message can be prepared
+            through the contact form, but it will not be transmitted in this build.
+          </p>
+        </Notice>
+        <div class="aside-card">
+          <h2>Related</h2>
+          <ul>
+            <li>
+              <a href="/about">About GTN</a>
+            </li>
+            <li>
+              <a href="/contact">Contact</a>
+            </li>
+            <li>
+              <a href="/legal/privacy">Privacy draft</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="careers-areas-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Expected areas"
+        title="Where future work is likely to sit."
+        lead="These are expected areas of the business, not open roles. They remain subject to confirmation."
+        id="careers-areas-title"
+      />
+      <div class="grid grid--4">
+        <div class="card">
+          <h3>Operations</h3>
+          <p>Coordinating collection, transit, border and delivery handovers.</p>
+        </div>
+        <div class="card">
+          <h3>Customer care</h3>
+          <p>Helping people understand what is happening and what happens next.</p>
+        </div>
+        <div class="card">
+          <h3>Customs documentation</h3>
+          <p>Preparing information so clearance conversations start with the right detail.</p>
+        </div>
+        <div class="card">
+          <h3>Digital product</h3>
+          <p>Building clear, accessible tools for tracking, quotes and service information.</p>
+        </div>
+      </div>
+      <div class="page-hero__actions">
+        <ButtonLink href="/about">Learn about GTN</ButtonLink>
+        <ButtonLink href="/contact" variant="ghost">
+          Contact
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,17 @@
+---
+import type { Service } from '../content/services';
+
+interface Props {
+  service: Service;
+  index: number;
+}
+
+const { service, index } = Astro.props;
+---
+
+<a class="card card--link" href={`/services/${service.slug}`}>
+  <span class="card__index">{String(index).padStart(2, '0')}</span>
+  <h3>{service.name}</h3>
+  <p>{service.summary}</p>
+  <span class="card__link">Explore {service.name.toLowerCase()}</span>
+</a>
