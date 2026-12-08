@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1500" width="2400" height="1500" role="img" aria-label="GTN cargo continuity reference: six states from container closed to parcel handover">
+  <defs>
+    <style>
+      .t { font-family: Inter, Arial, Helvetica, sans-serif; fill: #0B1B2B; }
+      .ts { font-family: Inter, Arial, Helvetica, sans-serif; fill: #55626D; }
+      .n { font-family: Inter, Arial, Helvetica, sans-serif; fill: #E4573D; font-weight: 700; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3EEE4"/>
+      <stop offset="100%" stop-color="#E7E1D6"/>
+    </linearGradient>
+    <linearGradient id="frontFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A3E5C"/>
+      <stop offset="35%" stop-color="#12314A"/>
+      <stop offset="100%" stop-color="#0D2638"/>
+    </linearGradient>
+    <linearGradient id="sideFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E2940"/>
+      <stop offset="100%" stop-color="#091D2E"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#234A66"/>
+      <stop offset="100%" stop-color="#163A55"/>
+    </linearGradient>
+    <linearGradient id="kraftFront" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#C9A97A"/>
+      <stop offset="40%" stop-color="#B89464"/>
+      <stop offset="100%" stop-color="#A17F52"/>
+    </linearGradient>
+    <linearGradient id="kraftTop" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#D4B88A"/>
+      <stop offset="100%" stop-color="#BE9D6D"/>
+    </linearGradient>
+    <linearGradient id="kraftSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A98558"/>
+      <stop offset="100%" stop-color="#8F6D45"/>
+    </linearGradient>
+    <filter id="s" x="-5%" y="-5%" width="115%" height="130%">
+      <feDropShadow dx="2" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
+    <!-- seal symbol -->
+    <g id="sealMark">
+      <path d="M 440.562 203.078 A 192 192 0 1 1 394.113 122.626" fill="none" stroke="#E4573D" stroke-width="56" stroke-linecap="butt"/>
+      <circle cx="448" cy="162" r="12" fill="#E4573D"/>
+      <g fill="none" stroke="#E4573D" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="146" y="196" width="220" height="132" rx="10"/>
+        <line x1="146" y1="244" x2="366" y2="244" stroke-width="6"/>
+        <line x1="146" y1="272" x2="366" y2="272" stroke-width="6"/>
+        <line x1="286" y1="196" x2="286" y2="328" stroke-width="6"/>
+      </g>
+    </g>
+    <!-- parcel symbol -->
+    <g id="parcelIcon">
+      <polygon points="0,30 -46,0 46,0 92,30" fill="url(#kraftTop)" stroke="#8A6A45" stroke-width="1"/>
+      <polygon points="0,30 -46,0 -46,70 0,100" fill="url(#kraftSide)" stroke="#8A6A45" stroke-width="1"/>
+      <rect x="0" y="30" width="92" height="70" fill="url(#kraftFront)" stroke="#8A6A45" stroke-width="1"/>
+      <!-- tape -->
+      <rect x="34" y="30" width="18" height="70" fill="#E4573D" opacity="0.88"/>
+      <polygon points="34,30 46,22 64,22 52,30" fill="#EF6A52" opacity="0.9"/>
+      <!-- seal on top -->
+      <g transform="translate(28,10) scale(0.045)">
+        <circle cx="256" cy="256" r="240" fill="#F5F0E8" opacity="0.95"/>
+        <use href="#sealMark"/>
+      </g>
+      <!-- label -->
+      <rect x="58" y="45" width="28" height="20" rx="1" fill="#FBFAF7" stroke="#D7D2C8" stroke-width="0.5"/>
+      <rect x="58" y="45" width="28" height="4" fill="#12314A"/>
+      <text x="60" y="58" font-family="'Courier New',monospace" font-size="5.5" font-weight="700" fill="#0B1B2B">GTN-01</text>
+      <rect x="58" y="63" width="28" height="2" fill="#E4573D"/>
+      <!-- dent bottom right -->
+      <path d="M80 90 Q84 87 87 90 Q88 94 84 96 Q80 95 80 90 Z" fill="#A07C50" opacity="0.55"/>
+      <!-- tape crease -->
+      <path d="M50 30 L54 28 L53 34" fill="none" stroke="#A83D2E" stroke-width="0.8" opacity="0.6"/>
+    </g>
+    <!-- container symbol (front 3/4) -->
+    <g id="containerIcon">
+      <!-- side -->
+      <polygon points="260,40 320,15 320,165 260,190" fill="url(#sideFace)"/>
+      <polygon points="260,118 320,93 320,106 260,131" fill="#C94A35"/>
+      <!-- top -->
+      <polygon points="0,40 60,15 320,15 260,40" fill="url(#topFace)"/>
+      <!-- front -->
+      <rect x="0" y="40" width="260" height="150" rx="1" fill="url(#frontFace)"/>
+      <!-- corrugation hints -->
+      <g stroke="#061A2A" stroke-width="0.8" opacity="0.25">
+        <line x1="20" y1="42" x2="20" y2="188"/><line x1="40" y1="42" x2="40" y2="188"/>
+        <line x1="60" y1="42" x2="60" y2="188"/><line x1="80" y1="42" x2="80" y2="188"/>
+        <line x1="100" y1="42" x2="100" y2="188"/><line x1="120" y1="42" x2="120" y2="188"/>
+        <line x1="150" y1="42" x2="150" y2="188"/><line x1="170" y1="42" x2="170" y2="188"/>
+        <line x1="190" y1="42" x2="190" y2="188"/><line x1="210" y1="42" x2="210" y2="188"/>
+        <line x1="230" y1="42" x2="230" y2="188"/><line x1="250" y1="42" x2="250" y2="188"/>
+      </g>
+      <!-- frame -->
+      <rect x="0" y="40" width="260" height="150" rx="1" fill="none" stroke="#061A2A" stroke-width="2"/>
+      <line x1="130" y1="40" x2="130" y2="190" stroke="#061A2A" stroke-width="2"/>
+      <rect x="0" y="40" width="6" height="150" fill="#0A2034" opacity="0.5"/>
+      <rect x="254" y="40" width="6" height="150" fill="#0A2034" opacity="0.5"/>
+      <!-- coral band -->
+      <rect x="6" y="112" width="248" height="18" fill="#E4573D"/>
+      <line x1="6" y1="112" x2="254" y2="112" stroke="#F08A78" stroke-width="0.8" opacity="0.6"/>
+      <line x1="6" y1="130" x2="254" y2="130" stroke="#8E2F22" stroke-width="1" opacity="0.6"/>
+      <!-- GTN-01 stencil -->
+      <text x="148" y="98" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" fill="#E8EEF2" letter-spacing="3">GTN-01</text>
+      <!-- seal on right door -->
+      <g transform="translate(196,145) scale(0.06)">
+        <use href="#sealMark"/>
+      </g>
+      <!-- hardware hints -->
+      <line x1="70" y1="55" x2="70" y2="178" stroke="#8C969D" stroke-width="1.5" opacity="0.5"/>
+      <line x1="190" y1="55" x2="190" y2="178" stroke="#8C969D" stroke-width="1.5" opacity="0.5"/>
+      <rect x="66" y="105" width="10" height="18" rx="1" fill="#7A848B" opacity="0.5"/>
+      <rect x="186" y="105" width="10" height="18" rx="1" fill="#7A848B" opacity="0.5"/>
+      <!-- corner castings -->
+      <rect x="0" y="40" width="8" height="8" fill="#7E8A92" opacity="0.7"/>
+      <rect x="252" y="40" width="8" height="8" fill="#7E8A92" opacity="0.7"/>
+      <rect x="0" y="182" width="8" height="8" fill="#7E8A92" opacity="0.7"/>
+      <rect x="252" y="182" width="8" height="8" fill="#7E8A92" opacity="0.7"/>
+    </g>
+  </defs>
+
+  <rect width="2400" height="1500" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="80" y="80" class="t" font-size="36" font-weight="700" letter-spacing="2">GTN CARGO CONTINUITY REFERENCE</text>
+  <text x="80" y="118" class="ts" font-size="18" letter-spacing="1">One container. One parcel. One seal. One journey. — C-01 / C-02 / C-03 / C-04</text>
+  <line x1="80" y1="140" x2="760" y2="140" stroke="#E4573D" stroke-width="4"/>
+  <text x="2320" y="80" class="ts" font-size="14" text-anchor="end">Stage 1.3 / Production reference (2D identity master)</text>
+  <text x="2320" y="102" class="ts" font-size="14" text-anchor="end">Not a 3D render / Not fabricated photography</text>
+
+  <!-- State panels -->
+  <!-- Row 1: states 1-3 -->
+  <g transform="translate(80,200)">
+    <!-- STATE 1: Container closed -->
+    <rect x="0" y="0" width="700" height="520" rx="6" fill="#FBFAF7" stroke="#D7D2C8" stroke-width="1.5"/>
+    <text x="30" y="44" class="n" font-size="20">STATE 1</text>
+    <text x="130" y="44" class="t" font-size="20" font-weight="600">Container closed</text>
+    <text x="30" y="70" class="ts" font-size="13">Hero / Scene 01 — the protagonist container at rest, seal and livery visible.</text>
+    <!-- ground line -->
+    <line x1="60" y1="420" x2="640" y2="420" stroke="#9AA3A9" stroke-width="2"/>
+    <ellipse cx="350" cy="425" rx="220" ry="18" fill="#000" opacity="0.08"/>
+    <g transform="translate(180,200)" filter="url(#s)">
+      <use href="#containerIcon"/>
+    </g>
+    <text x="350" y="480" class="ts" font-size="12" text-anchor="middle">C-01 / GTN-01 / Coral band + Orbit Seal / 40ft HC</text>
+  </g>
+
+  <g transform="translate(850,200)">
+    <!-- STATE 2: Container doors opening -->
+    <rect x="0" y="0" width="700" height="520" rx="6" fill="#FBFAF7" stroke="#D7D2C8" stroke-width="1.5"/>
+    <text x="30" y="44" class="n" font-size="20">STATE 2</text>
+    <text x="130" y="44" class="t" font-size="20" font-weight="600">Container doors opening</text>
+    <text x="30" y="70" class="ts" font-size="13">Scene 02 — doors swing open, interior light bloom, cargo bed visible.</text>
+    <line x1="60" y1="420" x2="640" y2="420" stroke="#9AA3A9" stroke-width="2"/>
+    <ellipse cx="330" cy="425" rx="210" ry="18" fill="#000" opacity="0.08"/>
+    <g transform="translate(140,200)" filter="url(#s)">
+      <!-- container body (side + top + frame) -->
+      <polygon points="260,40 320,15 320,165 260,190" fill="url(#sideFace)"/>
+      <polygon points="260,118 320,93 320,106 260,131" fill="#C94A35"/>
+      <polygon points="0,40 60,15 320,15 260,40" fill="url(#topFace)"/>
+      <!-- interior visible -->
+      <rect x="0" y="40" width="260" height="150" rx="1" fill="#1A2E3D"/>
+      <rect x="10" y="50" width="240" height="130" fill="#243A4A"/>
+      <!-- interior parcels (bed) -->
+      <rect x="30" y="120" width="45" height="35" fill="#A8895E" stroke="#7A5E3D" stroke-width="1"/>
+      <rect x="80" y="115" width="50" height="40" fill="#B89464" stroke="#7A5E3D" stroke-width="1"/>
+      <rect x="135" y="118" width="45" height="37" fill="#A98558" stroke="#7A5E3D" stroke-width="1"/>
+      <rect x="55" y="85" width="42" height="32" fill="#BE9D6D" stroke="#7A5E3D" stroke-width="1"/>
+      <rect x="102" y="82" width="48" height="35" fill="#B08A5E" stroke="#7A5E3D" stroke-width="1"/>
+      <!-- hero parcel with seal visible inside -->
+      <g transform="translate(115,78) scale(0.55)">
+        <use href="#parcelIcon"/>
+      </g>
+      <!-- warm interior bloom -->
+      <ellipse cx="140" cy="120" rx="90" ry="50" fill="#F2D9A6" opacity="0.12"/>
+      <!-- frame -->
+      <rect x="0" y="40" width="260" height="150" rx="1" fill="none" stroke="#061A2A" stroke-width="2"/>
+      <rect x="0" y="40" width="6" height="150" fill="#0A2034" opacity="0.5"/>
+      <rect x="254" y="40" width="6" height="150" fill="#0A2034" opacity="0.5"/>
+      <!-- left door swung open (perspective) -->
+      <polygon points="0,40 -55,20 -55,170 0,190" fill="url(#frontFace)" stroke="#061A2A" stroke-width="1.5"/>
+      <polygon points="0,118 -55,98 -55,116 0,136" fill="#E4573D"/>
+      <!-- right door swung open -->
+      <polygon points="260,40 315,20 315,170 260,190" fill="url(#frontFace)" stroke="#061A2A" stroke-width="1.5"/>
+      <polygon points="260,118 315,98 315,116 260,136" fill="#E4573D"/>
+      <!-- door edge highlights -->
+      <line x1="-55" y1="20" x2="-55" y2="170" stroke="#2A4F68" stroke-width="1" opacity="0.5"/>
+      <line x1="315" y1="20" x2="315" y2="170" stroke="#2A4F68" stroke-width="1" opacity="0.5"/>
+    </g>
+    <text x="350" y="480" class="ts" font-size="12" text-anchor="middle">Same container opens to reveal the GTN-sealed parcel inside.</text>
+  </g>
+
+  <g transform="translate(1620,200)">
+    <!-- STATE 3: Parcel revealed inside -->
+    <rect x="0" y="0" width="700" height="520" rx="6" fill="#FBFAF7" stroke="#D7D2C8" stroke-width="1.5"/>
+    <text x="30" y="44" class="n" font-size="20">STATE 3</text>
+    <text x="130" y="44" class="t" font-size="20" font-weight="600">Parcel revealed inside</text>
+    <text x="30" y="70" class="ts" font-size="13">Scene 02 — camera pushes in; the coral seal identifies the protagonist parcel.</text>
+    <line x1="60" y1="430" x2="640" y2="430" stroke="#9AA3A9" stroke-width="2"/>
+    <!-- container interior frame (cropped) -->
+    <rect x="90" y="140" width="520" height="290" rx="4" fill="#1A2E3D" stroke="#12314A" stroke-width="3"/>
+    <rect x="100" y="150" width="500" height="270" fill="#22384A"/>
+    <!-- interior corrugation suggestion -->
+    <g stroke="#314A5A" stroke-width="1" opacity="0.5">
+      <line x1="140" y1="150" x2="140" y2="420"/><line x1="180" y1="150" x2="180" y2="420"/>
+      <line x1="220" y1="150" x2="220" y2="420"/><line x1="260" y1="150" x2="260" y2="420"/>
+      <line x1="460" y1="150" x2="460" y2="420"/><line x1="500" y1="150" x2="500" y2="420"/>
+      <line x1="540" y1="150" x2="540" y2="420"/><line x1="580" y1="150" x2="580" y2="420"/>
+    </g>
+    <!-- other parcels behind -->
+    <rect x="120" y="320" width="100" height="80" fill="#9E7E58" stroke="#7A5E3D" stroke-width="1" opacity="0.7"/>
+    <rect x="230" y="330" width="90" height="70" fill="#A8895E" stroke="#7A5E3D" stroke-width="1" opacity="0.7"/>
+    <rect x="470" y="320" width="100" height="80" fill="#8F6D45" stroke="#7A5E3D" stroke-width="1" opacity="0.7"/>
+    <rect x="350" y="340" width="110" height="60" fill="#A17F52" stroke="#7A5E3D" stroke-width="1" opacity="0.6"/>
+    <!-- hero parcel centered, larger -->
+    <g transform="translate(295,210) scale(1.25)" filter="url(#s)">
+      <use href="#parcelIcon"/>
+    </g>
+    <!-- warm bloom -->
+    <ellipse cx="350" cy="300" rx="140" ry="90" fill="#F2D9A6" opacity="0.10"/>
+    <!-- callout -->
+    <line x1="370" y1="250" x2="450" y2="190" stroke="#E4573D" stroke-width="1.5"/>
+    <text x="455" y="188" class="n" font-size="12">Orbit Seal identifies GTN-01</text>
+    <text x="350" y="480" class="ts" font-size="12" text-anchor="middle">Parcel C-02 revealed — seal, label, dent and crease visible.</text>
+  </g>
+
+  <!-- Row 2: states 4-6 -->
+  <g transform="translate(80,790)">
+    <!-- STATE 4: Parcel isolated -->
+    <rect x="0" y="0" width="700" height="520" rx="6" fill="#FBFAF7" stroke="#D7D2C8" stroke-width="1.5"/>
+    <text x="30" y="44" class="n" font-size="20">STATE 4</text>
+    <text x="130" y="44" class="t" font-size="20" font-weight="600">Parcel isolated</text>
+    <text x="30" y="70" class="ts" font-size="13">Scene 02/03 — the parcel becomes the protagonist; clean identity view.</text>
+    <line x1="60" y1="430" x2="640" y2="430" stroke="#9AA3A9" stroke-width="2"/>
+    <ellipse cx="340" cy="432" rx="150" ry="16" fill="#000" opacity="0.10"/>
+    <g transform="translate(270,240) scale(1.7)" filter="url(#s)">
+      <use href="#parcelIcon"/>
+    </g>
+    <!-- callouts -->
+    <line x1="400" y1="280" x2="500" y2="230" stroke="#E4573D" stroke-width="1"/>
+    <text x="505" y="228" class="ts" font-size="11">Seal (top, front-left)</text>
+    <line x1="470" y1="350" x2="540" y2="340" stroke="#E4573D" stroke-width="1"/>
+    <text x="545" y="344" class="ts" font-size="11">Label GTN-01</text>
+    <line x1="450" y1="430" x2="530" y2="455" stroke="#E4573D" stroke-width="1"/>
+    <text x="535" y="459" class="ts" font-size="11">Dent (bottom-right)</text>
+    <line x1="420" y1="295" x2="330" y2="240" stroke="#E4573D" stroke-width="1"/>
+    <text x="200" y="238" class="ts" font-size="11">Tape crease (top-right)</text>
+    <text x="350" y="490" class="ts" font-size="12" text-anchor="middle">All four signature features visible. Same object in every later scene.</text>
+  </g>
+
+  <g transform="translate(850,790)">
+    <!-- STATE 5: Parcel in transit -->
+    <rect x="0" y="0" width="700" height="520" rx="6" fill="#FBFAF7" stroke="#D7D2C8" stroke-width="1.5"/>
+    <text x="30" y="44" class="n" font-size="20">STATE 5</text>
+    <text x="130" y="44" class="t" font-size="20" font-weight="600">Parcel in transit</text>
+    <text x="30" y="70" class="ts" font-size="13">Scene 03/05 — same parcel shown against route/mode context; never duplicated.</text>
+    <!-- stylised route lane -->
+    <path d="M60 390 C 180 390, 220 280, 350 280 C 480 280, 520 360, 640 340" fill="none" stroke="#2E7C8C" stroke-width="3" stroke-dasharray="10 8" opacity="0.7"/>
+    <circle cx="60" cy="390" r="7" fill="#12314A"/>
+    <text x="60" y="415" class="ts" font-size="11" text-anchor="middle">Origin</text>
+    <circle cx="350" cy="280" r="7" fill="#2E7C8C"/>
+    <text x="350" y="260" class="ts" font-size="11" text-anchor="middle">In transit</text>
+    <circle cx="640" cy="340" r="9" fill="none" stroke="#E4573D" stroke-width="3"/>
+    <circle cx="640" cy="340" r="3" fill="#E4573D"/>
+    <text x="640" y="365" class="ts" font-size="11" text-anchor="middle">Destination</text>
+    <!-- parcel riding the route (single) -->
+    <g transform="translate(304,200) scale(1.0)" filter="url(#s)">
+      <use href="#parcelIcon"/>
+    </g>
+    <!-- motion hint -->
+    <path d="M260 330 L290 330" stroke="#E4573D" stroke-width="2" opacity="0.5"/>
+    <path d="M250 345 L285 345" stroke="#E4573D" stroke-width="1.5" opacity="0.35"/>
+    <path d="M265 315 L292 315" stroke="#E4573D" stroke-width="1.5" opacity="0.35"/>
+    <text x="350" y="480" class="ts" font-size="12" text-anchor="middle">One parcel, one active route. Mode/scene changes context, not identity.</text>
+  </g>
+
+  <g transform="translate(1620,790)">
+    <!-- STATE 6: Parcel at handover -->
+    <rect x="0" y="0" width="700" height="520" rx="6" fill="#FBFAF7" stroke="#D7D2C8" stroke-width="1.5"/>
+    <text x="30" y="44" class="n" font-size="20">STATE 6</text>
+    <text x="130" y="44" class="t" font-size="20" font-weight="600">Parcel at handover</text>
+    <text x="30" y="70" class="ts" font-size="13">Scene 06 — same parcel, seal facing camera, handed to recipient.</text>
+    <line x1="60" y1="440" x2="640" y2="440" stroke="#9AA3A9" stroke-width="2"/>
+    <!-- simple handover silhouettes (abstract, not fake photos) -->
+    <!-- courier/left figure -->
+    <g fill="#12314A" opacity="0.85">
+      <circle cx="220" cy="230" r="34"/>
+      <path d="M175 270 Q220 260 265 275 L275 380 L250 380 L245 320 L235 320 L235 440 L215 440 L215 350 L200 350 L195 440 L175 440 L175 320 L170 320 L165 380 L140 380 Z"/>
+      <!-- arm reaching right -->
+      <path d="M260 285 L340 320 L335 335 L255 305 Z"/>
+    </g>
+    <!-- recipient/right figure -->
+    <g fill="#2E7C8C" opacity="0.75">
+      <circle cx="500" cy="235" r="32"/>
+      <path d="M458 272 Q500 262 542 278 L548 380 L525 380 L520 325 L512 325 L512 440 L494 440 L494 355 L486 355 L482 440 L464 440 L464 325 L456 325 L452 380 L430 380 Z"/>
+      <!-- arm reaching left -->
+      <path d="M462 290 L390 330 L395 345 L468 310 Z"/>
+    </g>
+    <!-- parcel between hands (the hero) -->
+    <g transform="translate(330,290) scale(0.95)" filter="url(#s)">
+      <use href="#parcelIcon"/>
+    </g>
+    <!-- seal highlight -->
+    <line x1="375" y1="300" x2="375" y2="250" stroke="#E4573D" stroke-width="1.5"/>
+    <text x="375" y="244" class="n" font-size="11" text-anchor="middle">Seal faces camera</text>
+    <text x="350" y="490" class="ts" font-size="12" text-anchor="middle">Same parcel identity confirmed at handover (seal, label, dent, crease).</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="80" y="1360" width="2240" height="90" rx="4" fill="#12314A"/>
+  <text x="120" y="1400" font-family="Inter, Arial, sans-serif" font-size="16" fill="#FBFAF7" font-weight="600">Continuity rule:</text>
+  <text x="260" y="1400" font-family="Inter, Arial, sans-serif" font-size="16" fill="#D7DDE2">The GTN-01 container and GTN-01 parcel share one Orbit Seal geometry, one coral value (#E4573D), one label system, and four parcel signature cues. No scene may introduce a different cargo design.</text>
+  <text x="120" y="1430" font-family="Inter, Arial, sans-serif" font-size="13" fill="#A8B7C3">This sheet is a 2D identity/continuity reference for production planning. It is not a photoreal 3D render and not a photograph. Photoreal renders must be commissioned/produced from approved 3D models.</text>
+</svg>

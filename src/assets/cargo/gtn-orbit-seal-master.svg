@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="GTN Orbit Seal">
+  <defs>
+    <style>
+      :root { --coral: #E4573D; --ink: #0B1B2B; --paper: #FBFAF7; }
+    </style>
+  </defs>
+  <!-- Master geometry: 512x512 viewBox, center 256,256. Ring outer r=220, inner r=164 (stroke width 56). Gap 28deg centered at 2 o'clock (heading -30deg from +x axis = 330deg / -30deg). -->
+  <!-- 2 o'clock in screen coords (y down) corresponds to angle -30 degrees from east (or 30deg above horizontal right). -->
+  <!-- Gap: 28 degrees total, so 14 degrees each side of -30deg. Arc goes from (-30+14)= -16deg to (-30-14+360)=316deg => large arc covering 332deg -->
+  <g id="orbit-seal">
+    <!-- Coral ring with 28-degree gap at 2 o'clock -->
+    <!-- Using path arc. Radius 192, stroke 56. Gap centered at angle -30deg (2 o'clock). -->
+    <!-- Start angle = -30 + 14 = -16 deg. End angle = -30 - 14 = -44 deg (equivalently 316 deg). We draw the long way (332 deg). -->
+    <!-- Point at angle a: cx + r*cos(a), cy + r*sin(a). a in degrees. -->
+    <!-- a1 = -16 deg: cos=-? cos(-16)=0.961261696, sin(-16)=-0.275637356 => (440.562, 203.078) -->
+    <!-- a2 = -44 deg (same as 316): cos(316)=cos(-44)=0.7193398, sin(-44)=-0.69465837 => (394.113, 122.626) -->
+    <!-- large-arc-flag=1 (332deg > 180), sweep=1 (clockwise, increasing angle in y-down? in SVG y-down, increasing angle goes clockwise) -->
+    <!-- Wait: in SVG coords, positive angle goes downward (clockwise visually). So -30deg is up-right (2 o'clock). Correct. -->
+    <!-- We want the ring to exist everywhere EXCEPT the 28deg gap at -30deg. So draw arc from -16deg going clockwise to 316deg (-44deg). Sweep 1. -->
+    <path d="M 440.562 203.078 A 192 192 0 1 1 394.113 122.626" fill="none" stroke="#E4573D" stroke-width="56" stroke-linecap="butt"/>
+    <!-- Inner negative-space glyph: container/parcel silhouette with horizontal band. Single-line style, centered. -->
+    <g id="cargo-glyph" fill="none" stroke="#E4573D" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Container body -->
+      <rect x="146" y="196" width="220" height="132" rx="10"/>
+      <!-- Corrugation lines (subtle, single weight) -->
+      <line x1="190" y1="206" x2="190" y2="318"/>
+      <line x1="226" y1="206" x2="226" y2="318"/>
+      <line x1="262" y1="206" x2="262" y2="318"/>
+      <line x1="298" y1="206" x2="298" y2="318"/>
+      <line x1="334" y1="206" x2="334" y2="318"/>
+      <!-- Horizontal livery band (the key identity cue) -->
+      <rect x="146" y="244" width="220" height="28" rx="2" fill="#E4573D" stroke="none" opacity="0.18"/>
+      <line x1="146" y1="244" x2="366" y2="244" stroke-width="6"/>
+      <line x1="146" y1="272" x2="366" y2="272" stroke-width="6"/>
+      <!-- Door seam -->
+      <line x1="286" y1="196" x2="286" y2="328" stroke-width="6"/>
+      <!-- Small lock bars -->
+      <line x1="272" y1="238" x2="272" y2="286" stroke-width="5"/>
+      <line x1="300" y1="238" x2="300" y2="286" stroke-width="5"/>
+    </g>
+    <!-- Orbit dot accent near gap (suggests motion/orbit) -->
+    <circle cx="448" cy="162" r="12" fill="#E4573D"/>
+  </g>
+</svg>
