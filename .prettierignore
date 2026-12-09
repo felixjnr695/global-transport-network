@@ -5,6 +5,8 @@ pnpm-lock.yaml
 test-results/
 playwright-report/
 coverage/
+.agents/
+GTN_*.md
 GTN_CREATIVE_DISCOVERY_AND_BRAND_DIRECTION.md
 GTN_CINEMATIC_HOMEPAGE_BLUEPRINT.md
 GTN_WEBSITE_AND_IMPLEMENTATION_ROADMAP.md

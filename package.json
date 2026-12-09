@@ -30,6 +30,7 @@
     "@fontsource/fraunces": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "astro": "^7.4.14",
+    "gsap": "^3.15.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {

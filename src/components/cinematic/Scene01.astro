@@ -1,0 +1,212 @@
+---
+import ArtDirectedPicture from '../ArtDirectedPicture.astro';
+import ButtonLink from '../ButtonLink.astro';
+import ShipmentTag from '../ShipmentTag.astro';
+import CargoDefs from './CargoDefs.astro';
+
+import journeySea from '../../assets/images/journey-sea.jpg';
+import berthContainers from '../../assets/images/final-containers.jpg';
+---
+
+<CargoDefs />
+
+<section class="cine cine-hero" data-scene="01" aria-labelledby="scene-01-title">
+  <div class="cine-hero__stage" data-cine-stage>
+    <div class="cine-hero__scene" data-cine-scene aria-hidden="true">
+      <div class="cine-hero__sky" data-cine-layer="sky">
+        <span class="cine-hero__sun"></span>
+        <span class="cine-hero__sky-glow"></span>
+      </div>
+
+      <div class="cine-hero__sea" data-cine-layer="sea">
+        <ArtDirectedPicture
+          desktop={journeySea}
+          alt=""
+          sizes="100vw"
+          widths={[640, 960, 1280, 1600, 1920]}
+          desktopPosition="center 42%"
+          mobilePosition="center 36%"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="cine-hero__berth" data-cine-layer="berth">
+        <ArtDirectedPicture
+          desktop={berthContainers}
+          alt=""
+          sizes="100vw"
+          widths={[640, 960, 1280, 1600]}
+          desktopPosition="center 58%"
+          mobilePosition="center 54%"
+          loading="eager"
+          fetchpriority="low"
+        />
+      </div>
+
+      <div class="cine-hero__cranes" data-cine-layer="cranes">
+        <svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <g fill="none" stroke="#081521" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke-width="7" opacity="0.82">
+              <path d="M170 260V96h118v164"></path>
+              <path d="M132 100h292"></path>
+              <path d="M360 100l34-58"></path>
+              <path d="M132 100l262-58"></path>
+              <path d="M226 100v64"></path>
+              <rect x="198" y="164" width="58" height="26" fill="#0b1e2c" stroke="none"></rect>
+            </g>
+            <g stroke-width="5" opacity="0.62" transform="translate(560 18) scale(0.82)">
+              <path d="M170 260V96h118v164"></path>
+              <path d="M132 100h292"></path>
+              <path d="M360 100l34-58"></path>
+              <path d="M132 100l262-58"></path>
+              <path d="M226 100v64"></path>
+              <rect x="198" y="164" width="58" height="26" fill="#0b1e2c" stroke="none"></rect>
+            </g>
+          </g>
+          <g fill="#e4573d">
+            <circle cx="424" cy="42" r="3" opacity="0.8"></circle>
+            <circle cx="860" cy="34" r="2.4" opacity="0.55"></circle>
+            <circle cx="300" cy="100" r="2" fill="#f3eee4" opacity="0.45"></circle>
+          </g>
+        </svg>
+      </div>
+
+      <div class="cine-hero__ship" data-cine-layer="ship">
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <defs>
+            <pattern id="c01-ship-bays" width="46" height="30" patternUnits="userSpaceOnUse">
+              <rect width="46" height="30" fill="#0b1e2c" stroke="#06121c" stroke-width="1"></rect>
+              <rect x="3" y="4" width="18" height="22" fill="#0e2638"></rect>
+              <rect x="25" y="4" width="16" height="22" fill="#0a1c29"></rect>
+            </pattern>
+          </defs>
+          <path d="M18 158H972l104-8 74-24 14 12-52 38-1184 14-92-16Z" fill="#07131e"></path>
+          <rect x="104" y="150" width="900" height="9" fill="#0d2130"></rect>
+          <rect x="286" y="88" width="700" height="64" fill="url(#c01-ship-bays)"></rect>
+          <rect x="470" y="58" width="180" height="30" fill="url(#c01-ship-bays)"></rect>
+          <rect x="596" y="58" width="46" height="30" fill="#c24a36"></rect>
+          <rect x="118" y="72" width="126" height="82" fill="#0a1b29"></rect>
+          <rect x="150" y="38" width="30" height="36" fill="#091724"></rect>
+          <g fill="#f0c9a8" opacity="0.5">
+            <rect x="132" y="84" width="96" height="3"></rect>
+            <rect x="132" y="96" width="96" height="3"></rect>
+            <rect x="132" y="108" width="72" height="3"></rect>
+          </g>
+          <g fill="#f3eee4" opacity="0.55">
+            <circle cx="165" cy="34" r="2"></circle>
+            <circle cx="990" cy="128" r="1.8"></circle>
+            <circle cx="1040" cy="124" r="1.6"></circle>
+          </g>
+          <path d="M286 88h700" stroke="#d69a7c" stroke-width="1.4" opacity="0.22"></path>
+          <path d="M118 72h126" stroke="#d69a7c" stroke-width="1.2" opacity="0.2"></path>
+        </svg>
+      </div>
+
+      <div class="cine-hero__deck" data-cine-layer="deck">
+        <span class="cine-hero__deck-edge"></span>
+        <span class="cine-hero__deck-lines"></span>
+        <span class="cine-hero__dock-light cine-hero__dock-light--a"></span>
+        <span class="cine-hero__dock-light cine-hero__dock-light--b"></span>
+      </div>
+
+      <div class="cine-hero__haze" data-cine-layer="haze"></div>
+      <div class="cine-hero__grade"></div>
+      <div class="cine-hero__grain"></div>
+      <div class="cine-hero__vignette"></div>
+      <div class="cine-hero__focus"></div>
+
+      <div class="cine-hero__portal" data-cine-portal>
+        <span class="cine-hero__portal-fill"></span>
+        <svg class="cine-hero__portal-ring" viewBox="0 0 512 512" aria-hidden="true">
+          <use href="#c03-seal"></use>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cine-hero__layout">
+      <div class="cine-hero__copy" data-cine-copy>
+        <p class="cine-kicker">Global Transport Network · The world opens</p>
+        <h1 class="cine-hero__title" id="scene-01-title">
+          Your World. <em>Connected.</em>
+        </h1>
+        <p class="cine-hero__lead">
+          We move what matters, wherever life takes it.
+          <span class="cine-hero__lead-extra">
+            From the open ocean to the final doorstep, one accountable network follows the whole
+            journey.
+          </span>
+        </p>
+      </div>
+
+      <div class="cine-hero__subject" data-cine-layer="container">
+        <span class="cine-hero__subject-shadow" aria-hidden="true"></span>
+        <span class="cine-hero__subject-rim" aria-hidden="true"></span>
+        <svg
+          class="cine-hero__container-svg cine-hero__container-svg--full"
+          viewBox="230 160 1010 570"
+          aria-hidden="true"
+        >
+          <use href="#c01-shape"></use>
+          <circle
+            class="cine-hero__seal-glow"
+            cx="889"
+            cy="636"
+            r="150"
+            fill="url(#c01-seal-glow)"
+          ></circle>
+        </svg>
+        <svg
+          class="cine-hero__container-svg cine-hero__container-svg--detail"
+          viewBox="600 360 560 390"
+          aria-hidden="true"
+        >
+          <use href="#c01-shape"></use>
+          <circle
+            class="cine-hero__seal-glow"
+            cx="889"
+            cy="636"
+            r="150"
+            fill="url(#c01-seal-glow)"
+          ></circle>
+        </svg>
+        <span class="cine-hero__subject-id" aria-hidden="true">
+          GTN-01 · C-01
+        </span>
+      </div>
+
+      <div class="cine-hero__actions" data-cine-actions>
+        <ButtonLink href="/track" size="large">
+          Track a shipment
+        </ButtonLink>
+        <ButtonLink href="/quote" variant="ghost-light" size="large">
+          Request a quote
+        </ButtonLink>
+      </div>
+
+      <div class="cine-hero__foot" data-cine-foot>
+        <p class="cine-hero__meta">
+          <span>Sea</span>
+          <span>Air</span>
+          <span>Road</span>
+          <span>Customs</span>
+        </p>
+        <ShipmentTag mode="Sea freight · GTN-01" class="cine-hero__tag" />
+      </div>
+    </div>
+
+    <div class="cine-hero__rail" aria-hidden="true">
+      <span class="cine-hero__rail-line"></span>
+      <span class="cine-hero__rail-label">Scroll to follow the shipment</span>
+    </div>
+
+    <p class="cine-hero__caption">
+      Illustrative dawn terminal — 2D GTN-01 identity master composited over photography. Not a 3D
+      render.
+    </p>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/cinematic/index';
+</script>

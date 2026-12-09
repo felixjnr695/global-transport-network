@@ -7,11 +7,10 @@ import type { FormField } from '../components/FormIsland';
 import ArtDirectedPicture from '../components/ArtDirectedPicture.astro';
 import ShipmentTag from '../components/ShipmentTag.astro';
 import CargoMark from '../components/CargoMark.astro';
+import Scene01 from '../components/cinematic/Scene01.astro';
 import { services } from '../content/services';
 import { SITE } from '../content/site';
 
-import heroShip from '../assets/images/hero-ship.jpg';
-import heroShipMobile from '../assets/images/hero-ship-mobile.jpg';
 import warehouseInspect from '../assets/images/warehouse-inspect.jpg';
 import parcelDocumentation from '../assets/images/parcel-documentation.jpg';
 import seaFreight from '../assets/images/sea-freight.jpg';
@@ -101,58 +100,7 @@ const jsonLd = {
     { label: 'Skip to main content', href: '#main' },
   ]}
 >
-  <section class="cine cine-hero" aria-labelledby="scene-01-title">
-    <div class="cine-hero__media" aria-hidden="false">
-      <ArtDirectedPicture
-        desktop={heroShip}
-        mobile={heroShipMobile}
-        alt="A cargo ship carrying containers across the open sea."
-        sizes="100vw"
-        mobileSizes="100vw"
-        widths={[640, 960, 1280, 1600, 1920]}
-        mobileWidths={[390, 540, 720, 960]}
-        desktopPosition="center 58%"
-        mobilePosition="center 45%"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div class="cine-hero__scrim" aria-hidden="true"></div>
-      <div class="cine-hero__warmth" aria-hidden="true"></div>
-    </div>
-
-    <div class="container cine-hero__content">
-      <p class="cine-kicker">Global Transport Network · One shipment, one journey</p>
-      <h1 class="cine-hero__title" id="scene-01-title">
-        Your World. <em>Connected.</em>
-      </h1>
-      <p class="cine-hero__lead">
-        We move what matters, wherever life takes it. From the open ocean to the final doorstep, one
-        accountable network follows the whole journey.
-      </p>
-      <div class="cine-hero__actions">
-        <ButtonLink href="/track" size="large">
-          Track a shipment
-        </ButtonLink>
-        <ButtonLink href="/quote" variant="ghost-light" size="large">
-          Request a quote
-        </ButtonLink>
-      </div>
-      <div class="cine-hero__foot">
-        <p class="cine-hero__meta">
-          <span>Sea</span>
-          <span>Air</span>
-          <span>Road</span>
-          <span>Customs</span>
-        </p>
-        <ShipmentTag mode="Sea freight" class="cine-hero__tag" />
-      </div>
-    </div>
-
-    <div class="cine-hero__rail" aria-hidden="true">
-      <span class="cine-hero__rail-line"></span>
-      <span class="cine-hero__rail-label">Scroll to follow the shipment</span>
-    </div>
-  </section>
+  <Scene01 />
 
   <section
     class="cine cine-section cine-section--white cine-shipment"
